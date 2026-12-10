@@ -1,0 +1,553 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings — GoalSync</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#166534',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#832700',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#86EFAC',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700&amp;family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Desktop Application Sidebar (Shell Parity) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] border-r border-light-outline-variant bg-light-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant flex items-center gap-gutter-sm">
+        <svg class="w-7 h-7 text-light-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"></rect>
+          <circle cx="16" cy="16" r="7" stroke="#FFFFFF" stroke-width="2.25"></circle>
+          <path d="M13 16.2L15.1 18.3L19.5 13.7" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">GoalSync</span>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex-1 p-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../today/GoalSyncToday.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">today</span>
+          <span data-design-text-token="label-lg">Today</span>
+        </a>
+        <a href="../goals-routines/GoalSyncGoalsRoutines.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">checklist</span>
+          <span data-design-text-token="label-lg">Goals &amp; Routines</span>
+        </a>
+        <a href="../progress/GoalSyncProgress.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">insights</span>
+          <span data-design-text-token="label-lg">Progress</span>
+        </a>
+        <a href="../accountability-circles/GoalSyncAccountabilityCircles.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">groups</span>
+          <span data-design-text-token="label-lg">Accountability Circles</span>
+        </a>
+        <a href="#profile" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg">Profile</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center font-body text-label-md shrink-0">
+          <span data-design-text-token="label-md">AR</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface truncate">Alex Rivera</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Personal mode</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-light-on-surface/30"></div>
+      <div class="relative w-72 max-w-full min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col z-50" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">GoalSync</span>
+          <button id="btn-close-drawer" type="button" aria-label="Close navigation" class="p-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Mobile menu" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../today/GoalSyncToday.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-lg">Today</span>
+          </a>
+          <a href="../goals-routines/GoalSyncGoalsRoutines.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">checklist</span>
+            <span data-design-text-token="label-lg">Goals &amp; Routines</span>
+          </a>
+          <a href="../progress/GoalSyncProgress.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-lg">Progress</span>
+          </a>
+          <a href="../accountability-circles/GoalSyncAccountabilityCircles.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Accountability Circles</span>
+          </a>
+          <a href="#profile" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Profile</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Compact Top Navigation -->
+      <header class="sticky top-0 z-20 w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+        <div class="max-w-5xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-open-drawer" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center p-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+            </button>
+            <span class="lg:hidden font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">GoalSync</span>
+            <span class="hidden lg:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-sm">Account settings</span>
+            </span>
+          </div>
+
+          <a href="../sign-in/GoalSyncSignIn.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">Sign out</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-5xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Profile &amp; Settings
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+            Manage your personal details, reminders, privacy boundaries, and account security.
+          </p>
+        </header>
+
+        <!-- Section Navigation -->
+        <nav aria-label="Settings sections" class="flex items-center gap-gutter-xs flex-wrap border-b border-light-outline-variant pb-gutter-md">
+          <a href="#sec-profile" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-md">Personal profile</a>
+          <a href="#sec-preferences" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-md">Preferences</a>
+          <a href="#sec-notifications" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-md">Notifications</a>
+          <a href="#sec-privacy" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-md">Privacy</a>
+          <a href="#sec-security" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-md">Security</a>
+          <a href="#sec-account" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-md">Account</a>
+        </nav>
+
+        <!-- 1. Personal Profile -->
+        <section id="sec-profile" aria-labelledby="h-profile" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between gap-gutter-md flex-wrap">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-headline text-title-md shrink-0">
+                <span>AR</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="h-profile" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Personal profile</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Member since November 2026</span>
+              </div>
+            </div>
+            <span id="profile-saved-msg" role="status" class="hidden text-label-md text-light-success font-body">Profile updated</span>
+          </header>
+
+          <form id="profile-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prof-name" class="font-body text-label-md text-light-on-surface">Full name</label>
+              <input id="prof-name" type="text" value="Alex Rivera" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prof-email" class="font-body text-label-md text-light-on-surface">Email</label>
+              <input id="prof-email" type="email" value="alex.rivera@goalsync.app" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+            <div class="sm:col-span-2 flex justify-end">
+              <button type="submit" class="px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                Save profile
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 2. Preferences -->
+        <section id="sec-preferences" aria-labelledby="h-preferences" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <h2 id="h-preferences" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Preferences</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="pref-tz" class="font-body text-label-md text-light-on-surface">Time zone</label>
+              <select id="pref-tz" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <option id="tz-local-opt" value="local" selected>System local timezone (Auto-detected)</option>
+                <option value="UTC">UTC (Coordinated Universal Time)</option>
+                <option value="America/New_York">America/New_York</option>
+                <option value="Europe/London">Europe/London</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="pref-date" class="font-body text-label-md text-light-on-surface">Date format</label>
+              <select id="pref-date" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <option selected>MMM D, YYYY (Dec 8, 2026)</option>
+                <option>DD/MM/YYYY (08/12/2026)</option>
+                <option>YYYY-MM-DD (2026-12-08)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="pref-reminder" class="font-body text-label-md text-light-on-surface">Preferred reminder timing</label>
+              <select id="pref-reminder" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <option selected>15 minutes before activity</option>
+                <option>30 minutes before activity</option>
+                <option>Morning summary at 7:00 AM</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Notification Settings -->
+        <section id="sec-notifications" aria-labelledby="h-notifications" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="h-notifications" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Notification settings</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Choose which updates GoalSync sends you. Every notification type can be turned off.</p>
+          </div>
+
+          <div class="flex flex-col divide-y divide-light-outline-variant">
+            <label class="py-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface">Upcoming activity reminders</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Gentle prompt before a scheduled routine begins.</span>
+              </div>
+              <input type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+            </label>
+
+            <label class="py-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface">Missed commitment notifications</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">End-of-day check-in to log, reschedule, or skip unresolved items.</span>
+              </div>
+              <input type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+            </label>
+
+            <label class="py-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface">Weekly progress summaries</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Sunday evening digest of your weekly adherence and reflection prompt.</span>
+              </div>
+              <input type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+            </label>
+
+            <label class="py-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface">Accountability partner updates</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Notifications when your 1-on-1 partner checks in or sends encouragement.</span>
+              </div>
+              <input type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+            </label>
+
+            <label class="py-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface">Group activity notifications</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Updates on shared circle milestones and member progress notes.</span>
+              </div>
+              <input type="checkbox" class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+            </label>
+          </div>
+        </section>
+
+        <!-- 4. Privacy -->
+        <section id="sec-privacy" aria-labelledby="h-privacy" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <h2 id="h-privacy" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Privacy</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="priv-visibility" class="font-body text-label-md text-light-on-surface">Profile visibility</label>
+              <select id="priv-visibility" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <option selected>Circles &amp; partner only</option>
+                <option>Completely private</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="priv-progress" class="font-body text-label-md text-light-on-surface">Shared progress permissions</label>
+              <select id="priv-progress" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <option selected>Completion status only (no private notes)</option>
+                <option>Completion status &amp; routine name</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-light-on-surface">Account data controls</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Request a copy of your goals, routines, and check-in history.</span>
+            </div>
+            <button id="btn-request-data" type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container shrink-0">
+              Request data archive
+            </button>
+          </div>
+          <span id="data-request-msg" role="status" class="hidden font-body text-body-sm text-light-success">Data archive request queued. We will notify you by email when ready.</span>
+        </section>
+
+        <!-- 5. Account Security -->
+        <section id="sec-security" aria-labelledby="h-security" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <h2 id="h-security" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Account security</h2>
+
+          <!-- Password Change -->
+          <form id="pw-form" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-end">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="pw-curr" class="font-body text-label-md text-light-on-surface">Current password</label>
+              <input id="pw-curr" type="password" placeholder="••••••••" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="pw-new" class="font-body text-label-md text-light-on-surface">New password</label>
+              <input id="pw-new" type="password" placeholder="At least 8 characters" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+            <button type="submit" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">
+              Update password
+            </button>
+          </form>
+          <span id="pw-saved-msg" role="status" class="hidden font-body text-body-sm text-light-success">Password updated.</span>
+
+          <!-- Session Management -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-light-on-surface">Active sessions</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Current session: Web browser · Active now</span>
+            </div>
+            <button id="btn-revoke-sessions" type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low shrink-0">
+              Sign out other sessions
+            </button>
+          </div>
+          <span id="sessions-msg" role="status" class="hidden font-body text-body-sm text-light-success">All other sessions signed out.</span>
+        </section>
+
+        <!-- 6. Account Information & Danger Zone -->
+        <section id="sec-account" aria-labelledby="h-account" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <h2 id="h-account" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Account information</h2>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-lg text-light-on-surface">Account status</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Personal accountability and circle features enabled</span>
+            </div>
+            <span class="self-start sm:self-auto px-gutter-sm py-gutter-xs rounded bg-light-success-container text-light-on-success-container font-body text-label-sm">Active</span>
+          </div>
+
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-lg text-light-error">Delete account</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Permanently remove your account and all recorded check-ins. This cannot be undone.</span>
+            </div>
+            <button id="btn-open-delete" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-error text-light-on-error font-body text-label-md hover:opacity-90 shrink-0">
+              Delete account
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Explicit Delete Account Confirmation Modal -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="fixed inset-0 bg-light-on-surface/40"></div>
+    <article class="relative z-10 w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-start gap-gutter-md">
+        <span class="material-symbols-outlined text-title-md text-light-error shrink-0 mt-0.5" aria-hidden="true">warning</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="delete-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Delete your account?</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            This permanently deletes your goals, routines, and accountability history.
+          </p>
+        </div>
+      </header>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button id="btn-cancel-delete" type="button" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">Cancel</button>
+        <a href="../sign-in/GoalSyncSignIn.html" class="px-gutter-xl py-gutter-sm rounded bg-light-error text-light-on-error font-body text-label-lg hover:opacity-90">Confirm deletion</a>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz) {
+          document.getElementById('tz-local-opt').textContent = tz + ' (Detected)';
+        }
+      } catch (e) {}
+
+      document.getElementById('profile-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('profile-saved-msg').classList.remove('hidden');
+      });
+      document.getElementById('btn-request-data').addEventListener('click', function () {
+        document.getElementById('data-request-msg').classList.remove('hidden');
+      });
+      document.getElementById('pw-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('pw-saved-msg').classList.remove('hidden');
+      });
+      document.getElementById('btn-revoke-sessions').addEventListener('click', function () {
+        document.getElementById('sessions-msg').classList.remove('hidden');
+      });
+
+      const delModal = document.getElementById('delete-modal');
+      document.getElementById('btn-open-delete').addEventListener('click', function () {
+        delModal.classList.remove('hidden');
+        delModal.classList.add('flex');
+      });
+      document.getElementById('btn-cancel-delete').addEventListener('click', function () {
+        delModal.classList.add('hidden');
+        delModal.classList.remove('flex');
+      });
+
+      // Mobile drawer
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('btn-open-drawer').addEventListener('click', function () { drawer.classList.remove('hidden'); });
+      document.getElementById('btn-close-drawer').addEventListener('click', function () { drawer.classList.add('hidden'); });
+      document.getElementById('mobile-drawer-backdrop').addEventListener('click', function () { drawer.classList.add('hidden'); });
+    })();
+  </script>
+
+
+</body></html>

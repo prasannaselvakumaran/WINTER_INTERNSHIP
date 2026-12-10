@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — GoalSync</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#166534',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#832700',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#86EFAC',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700&amp;family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-center items-center px-gutter-lg py-gutter-2xl sm:px-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <main class="w-full max-w-md flex flex-col gap-gutter-xl">
+
+      <!-- Brand Header -->
+      <header class="flex flex-col items-center text-center gap-gutter-sm">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm rounded px-gutter-sm py-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <svg class="w-8 h-8 text-light-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"></rect>
+            <circle cx="16" cy="16" r="7" stroke="#FFFFFF" stroke-width="2.25"></circle>
+            <path d="M13 16.2L15.1 18.3L19.5 13.7" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">GoalSync</span>
+        </a>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+          Personal accountability for daily check-ins, clear milestones, and steady follow-through.
+        </p>
+      </header>
+
+      <!-- Authentication Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-xl p-gutter-xl sm:p-gutter-2xl shadow-sm">
+        <!-- View 1: Sign In Form -->
+        <section id="view-signin" aria-labelledby="signin-heading" class="flex flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 id="signin-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">
+              Sign in to your account
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Enter your email and password to continue.
+            </p>
+          </header>
+
+          <!-- Form-level Error Banner -->
+          <div id="signin-form-error" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="hidden items-start gap-gutter-md p-gutter-md rounded bg-light-error-container text-light-on-error-container border border-light-error/20">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+            <span id="signin-form-error-text" data-design-text-token="body-md" class="font-body text-body-md">
+              Check the highlighted fields and try again.
+            </span>
+          </div>
+
+          <form id="signin-form" novalidate class="flex flex-col gap-gutter-lg">
+            <!-- Email Input -->
+            <div data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-gutter-xs">
+              <label for="signin-email" class="font-body text-label-md text-light-on-surface">
+                <span data-design-text-token="label-md">Email</span>
+              </label>
+              <input id="signin-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="signin-email-error" class="w-full px-gutter-md py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+              <span id="signin-email-error" role="alert" data-design-text-token="body-sm" class="hidden items-center gap-gutter-xs font-body text-body-sm text-light-error">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span class="error-message">Enter a valid email address.</span>
+              </span>
+            </div>
+
+            <!-- Password Input with Visibility Toggle -->
+            <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="signin-password" class="font-body text-label-md text-light-on-surface">
+                  <span data-design-text-token="label-md">Password</span>
+                </label>
+                <button id="btn-open-forgot" type="button" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="font-body text-label-md text-light-primary hover:underline rounded px-gutter-xs py-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span data-design-text-token="label-md">Forgot password?</span>
+                </button>
+              </div>
+              <div class="relative flex items-center">
+                <input id="signin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required aria-describedby="signin-password-error" class="w-full pl-gutter-md pr-section py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                <button type="button" data-toggle-password="signin-password" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Show password" aria-pressed="false" class="absolute right-1.5 inline-flex items-center justify-center p-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="signin-password-error" role="alert" data-design-text-token="body-sm" class="hidden items-center gap-gutter-xs font-body text-body-sm text-light-error">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span class="error-message">Enter your password.</span>
+              </span>
+            </div>
+
+            <!-- Submit Button -->
+            <button id="signin-submit" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed">
+              <span id="signin-spinner" class="material-symbols-outlined text-body-lg animate-spin hidden" aria-hidden="true">progress_activity</span>
+              <span id="signin-submit-label" data-design-text-token="label-lg">Sign in</span>
+            </button>
+          </form>
+
+          <!-- Create Account Link -->
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-center gap-gutter-xs flex-wrap">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              New to GoalSync?
+            </span>
+            <a href="../create-account/GoalSyncCreateAccount.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="font-body text-label-lg text-light-primary hover:underline rounded px-gutter-xs py-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Create an account</span>
+            </a>
+          </footer>
+        </section>
+
+        <!-- View 2: Forgot Password -->
+        <section id="view-forgot" aria-labelledby="forgot-heading" class="hidden flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 id="forgot-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">
+              Reset your password
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Enter your account email and we will send a reset link.
+            </p>
+          </header>
+
+          <div id="forgot-success-banner" role="status" data-component-id="alert-success" data-component-type="alert" data-component-variant="success" class="hidden items-start gap-gutter-md p-gutter-md rounded bg-light-success-container text-light-on-success-container border border-light-success/20">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <span id="forgot-success-text" data-design-text-token="body-md" class="font-body text-body-md">
+              Reset link sent. Check your inbox for instructions.
+            </span>
+          </div>
+
+          <form id="forgot-form" novalidate class="flex flex-col gap-gutter-lg">
+            <div data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-gutter-xs">
+              <label for="forgot-email" class="font-body text-label-md text-light-on-surface">
+                <span data-design-text-token="label-md">Email</span>
+              </label>
+              <input id="forgot-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="forgot-email-error" class="w-full px-gutter-md py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+              <span id="forgot-email-error" role="alert" data-design-text-token="body-sm" class="hidden items-center gap-gutter-xs font-body text-body-sm text-light-error">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span class="error-message">Enter a valid email address.</span>
+              </span>
+            </div>
+
+            <button id="forgot-submit" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed">
+              <span id="forgot-spinner" class="material-symbols-outlined text-body-lg animate-spin hidden" aria-hidden="true">progress_activity</span>
+              <span id="forgot-submit-label" data-design-text-token="label-lg">Send reset link</span>
+            </button>
+          </form>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-center">
+            <button id="btn-back-signin-from-forgot" type="button" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:underline rounded px-gutter-sm py-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Back to sign in</span>
+            </button>
+          </footer>
+        </section>
+
+        <!-- View 3: Successful Authentication State -->
+        <section id="view-success" aria-labelledby="success-heading" class="hidden flex-col gap-gutter-xl">
+          <div role="status" data-component-id="alert-success" data-component-type="alert" data-component-variant="success" class="flex items-start gap-gutter-md p-gutter-md rounded bg-light-success-container text-light-on-success-container border border-light-success/20">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 id="success-heading" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-success-container">
+                Signed in
+              </h1>
+              <p id="success-email-note" data-design-text-token="body-md" class="font-body text-body-md text-light-on-success-container">
+                Your session is active. Ready to review today&#39;s goals.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../today/GoalSyncToday.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Continue to workspace</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button id="btn-reset-signin" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Sign in with another account</span>
+            </button>
+          </div>
+        </section>
+      </article>
+
+      <!-- Subtle Trust Footer -->
+      <footer class="text-center">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Your goal data stays private and encrypted in transit.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function showView(viewId) {
+        ['view-signin', 'view-forgot', 'view-success'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (id === viewId) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        });
+      }
+
+      function setFieldError(inputEl, errorEl, message) {
+        if (message) {
+          inputEl.setAttribute('aria-invalid', 'true');
+          inputEl.classList.remove('border-light-outline-variant', 'focus:border-light-primary', 'focus:ring-light-primary/20');
+          inputEl.classList.add('border-light-error', 'focus:border-light-error', 'focus:ring-light-error/20');
+          errorEl.querySelector('.error-message').textContent = message;
+          errorEl.classList.remove('hidden');
+          errorEl.classList.add('flex');
+        } else {
+          inputEl.removeAttribute('aria-invalid');
+          inputEl.classList.remove('border-light-error', 'focus:border-light-error', 'focus:ring-light-error/20');
+          inputEl.classList.add('border-light-outline-variant', 'focus:border-light-primary', 'focus:ring-light-primary/20');
+          errorEl.classList.add('hidden');
+          errorEl.classList.remove('flex');
+        }
+      }
+
+      // Password visibility toggle
+      document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = document.getElementById(btn.getAttribute('data-toggle-password'));
+          if (!target) return;
+          const isHidden = target.type === 'password';
+          target.type = isHidden ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', String(isHidden));
+          btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+          btn.querySelector('.material-symbols-outlined').textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      });
+
+      // Sign In form submission
+      const signinForm = document.getElementById('signin-form');
+      const signinEmail = document.getElementById('signin-email');
+      const signinEmailErr = document.getElementById('signin-email-error');
+      const signinPass = document.getElementById('signin-password');
+      const signinPassErr = document.getElementById('signin-password-error');
+      const signinFormErr = document.getElementById('signin-form-error');
+      const signinSubmit = document.getElementById('signin-submit');
+      const signinSpinner = document.getElementById('signin-spinner');
+      const signinLabel = document.getElementById('signin-submit-label');
+
+      signinEmail.addEventListener('input', function () {
+        if (signinEmail.getAttribute('aria-invalid') === 'true' && emailPattern.test(signinEmail.value.trim())) {
+          setFieldError(signinEmail, signinEmailErr, '');
+        }
+      });
+      signinPass.addEventListener('input', function () {
+        if (signinPass.getAttribute('aria-invalid') === 'true' && signinPass.value.length > 0) {
+          setFieldError(signinPass, signinPassErr, '');
+        }
+      });
+
+      signinForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const emailVal = signinEmail.value.trim();
+        const passVal = signinPass.value;
+        let firstInvalid = null;
+
+        if (!emailVal) {
+          setFieldError(signinEmail, signinEmailErr, 'Enter your email address.');
+          firstInvalid = firstInvalid || signinEmail;
+        } else if (!emailPattern.test(emailVal)) {
+          setFieldError(signinEmail, signinEmailErr, 'Enter a valid email address (e.g. name@domain.com).');
+          firstInvalid = firstInvalid || signinEmail;
+        } else {
+          setFieldError(signinEmail, signinEmailErr, '');
+        }
+
+        if (!passVal) {
+          setFieldError(signinPass, signinPassErr, 'Enter your password.');
+          firstInvalid = firstInvalid || signinPass;
+        } else {
+          setFieldError(signinPass, signinPassErr, '');
+        }
+
+        if (firstInvalid) {
+          signinFormErr.classList.remove('hidden');
+          signinFormErr.classList.add('flex');
+          firstInvalid.focus();
+          return;
+        }
+
+        signinFormErr.classList.add('hidden');
+        signinFormErr.classList.remove('flex');
+
+        // Loading state
+        signinSubmit.disabled = true;
+        signinSubmit.setAttribute('aria-busy', 'true');
+        signinSpinner.classList.remove('hidden');
+        signinLabel.textContent = 'Signing in…';
+
+        window.setTimeout(function () {
+          signinSubmit.disabled = false;
+          signinSubmit.removeAttribute('aria-busy');
+          signinSpinner.classList.add('hidden');
+          signinLabel.textContent = 'Sign in';
+          document.getElementById('success-email-note').textContent =
+            'Signed in as ' + emailVal + '. Ready to review your goals.';
+          showView('view-success');
+        }, 850);
+      });
+
+      // Forgot password navigation
+      const forgotEmail = document.getElementById('forgot-email');
+      const forgotEmailErr = document.getElementById('forgot-email-error');
+      const forgotSuccess = document.getElementById('forgot-success-banner');
+
+      document.getElementById('btn-open-forgot').addEventListener('click', function () {
+        forgotEmail.value = signinEmail.value.trim();
+        setFieldError(forgotEmail, forgotEmailErr, '');
+        forgotSuccess.classList.add('hidden');
+        forgotSuccess.classList.remove('flex');
+        showView('view-forgot');
+        forgotEmail.focus();
+      });
+
+      document.getElementById('btn-back-signin-from-forgot').addEventListener('click', function () {
+        showView('view-signin');
+        signinEmail.focus();
+      });
+
+      document.getElementById('forgot-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = forgotEmail.value.trim();
+        if (!val || !emailPattern.test(val)) {
+          setFieldError(forgotEmail, forgotEmailErr, 'Enter a valid email address.');
+          forgotEmail.focus();
+          return;
+        }
+        setFieldError(forgotEmail, forgotEmailErr, '');
+        const btn = document.getElementById('forgot-submit');
+        const spinner = document.getElementById('forgot-spinner');
+        const label = document.getElementById('forgot-submit-label');
+        btn.disabled = true;
+        spinner.classList.remove('hidden');
+        label.textContent = 'Sending…';
+        window.setTimeout(function () {
+          btn.disabled = false;
+          spinner.classList.add('hidden');
+          label.textContent = 'Send reset link';
+          document.getElementById('forgot-success-text').textContent =
+            'If an account exists for ' + val + ', a reset link has been sent.';
+          forgotSuccess.classList.remove('hidden');
+          forgotSuccess.classList.add('flex');
+        }, 700);
+      });
+
+      document.getElementById('btn-reset-signin').addEventListener('click', function () {
+        showView('view-signin');
+        signinPass.value = '';
+        signinEmail.focus();
+      });
+    })();
+  </script>
+
+
+</body></html>

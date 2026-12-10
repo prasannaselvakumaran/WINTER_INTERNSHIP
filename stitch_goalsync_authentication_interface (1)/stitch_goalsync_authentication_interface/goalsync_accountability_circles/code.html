@@ -1,0 +1,904 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accountability Circles — GoalSync</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#166534',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#832700',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#86EFAC',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700&amp;family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Desktop Application Sidebar (Shell Parity) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] border-r border-light-outline-variant bg-light-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant flex items-center gap-gutter-sm">
+        <svg class="w-7 h-7 text-light-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"></rect>
+          <circle cx="16" cy="16" r="7" stroke="#FFFFFF" stroke-width="2.25"></circle>
+          <path d="M13 16.2L15.1 18.3L19.5 13.7" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">GoalSync</span>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex-1 p-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../today/GoalSyncToday.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">today</span>
+          <span data-design-text-token="label-lg">Today</span>
+        </a>
+        <a href="../goals-routines/GoalSyncGoalsRoutines.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">checklist</span>
+          <span data-design-text-token="label-lg">Goals &amp; Routines</span>
+        </a>
+        <a href="../progress/GoalSyncProgress.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">insights</span>
+          <span data-design-text-token="label-lg">Progress</span>
+        </a>
+        <a href="#circles" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">groups</span>
+          <span data-design-text-token="label-lg">Accountability Circles</span>
+        </a>
+        <a href="../profile/GoalSyncProfile.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg">Profile</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center font-body text-label-md shrink-0">
+          <span data-design-text-token="label-md">AR</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface truncate">Alex Rivera</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Personal mode</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-light-on-surface/30"></div>
+      <div class="relative w-72 max-w-full min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col z-50" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">GoalSync</span>
+          <button id="btn-close-drawer" type="button" aria-label="Close navigation" class="p-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Mobile menu" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../today/GoalSyncToday.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-lg">Today</span>
+          </a>
+          <a href="../goals-routines/GoalSyncGoalsRoutines.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">checklist</span>
+            <span data-design-text-token="label-lg">Goals &amp; Routines</span>
+          </a>
+          <a href="../progress/GoalSyncProgress.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-lg">Progress</span>
+          </a>
+          <a href="#circles" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Accountability Circles</span>
+          </a>
+          <a href="../profile/GoalSyncProfile.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Profile</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Compact Top Navigation -->
+      <header class="sticky top-0 z-20 w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+        <div class="max-w-6xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-open-drawer" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center p-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+            </button>
+            <span class="lg:hidden font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">GoalSync</span>
+            <span class="hidden lg:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-sm">Explicit sharing controls</span>
+            </span>
+          </div>
+
+          <a href="../today/GoalSyncToday.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-md">Go to Today</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Accountability Circles
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+              Stay consistent with trusted partners and small groups. You choose exactly what you share.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm flex-wrap shrink-0">
+            <button id="btn-join-invite" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Join with Invitation</span>
+            </button>
+            <button id="btn-create-circle" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Create Circle</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Pending Invitation Banner -->
+        <section id="pending-invite-banner" class="p-gutter-lg rounded-xl border border-light-outline-variant bg-light-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">mail</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">
+                Invitation to join &#34;Cloud Study Cohort&#34;
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Invited by Elena Rostova · 4 members · Shared objective: 3 study blocks per week
+              </span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button id="btn-decline-invite" type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Decline</button>
+            <button id="btn-accept-invite" type="button" class="px-gutter-lg py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container">Accept invitation</button>
+          </div>
+        </section>
+
+        <!-- Master-Detail Layout -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: My Circles + Accountability Partner -->
+          <div class="xl:col-span-5 flex flex-col gap-gutter-lg">
+
+            <!-- My Circles -->
+            <section aria-labelledby="my-circles-heading" class="flex flex-col gap-gutter-md">
+              <h2 id="my-circles-heading" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">
+                My circles
+              </h2>
+              <div id="circles-list" class="flex flex-col gap-gutter-md">
+                <!-- Populated by script -->
+              </div>
+            </section>
+
+            <!-- 1-on-1 Accountability Partner -->
+            <article data-component-id="card-partner" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-body text-label-lg shrink-0">
+                    <span data-design-text-token="label-lg">MC</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Marcus Chen</h2>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1-on-1 Accountability Partner</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-success-container text-light-on-success-container font-body text-label-sm">Active</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Shared commitments</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Morning reading (3x/week) · Strength workout (3x/week)
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">
+                  Recent check-ins: Marcus completed Strength workout (Tue 7:45 AM)
+                </span>
+              </div>
+
+              <div id="partner-feedback" role="status" class="hidden items-center gap-gutter-xs p-gutter-sm rounded bg-light-success-container text-light-on-success-container font-body text-body-sm">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">check_circle</span>
+                <span id="partner-feedback-text">Encouragement sent to Marcus.</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <button id="btn-encourage" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">thumb_up</span>
+                  <span data-design-text-token="label-md">Send encouragement</span>
+                </button>
+                <button id="btn-request-update" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">
+                  <span data-design-text-token="label-md">Request update</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right Column: Selected Circle Details -->
+          <section class="xl:col-span-7 flex flex-col gap-gutter-lg">
+            <article data-component-id="card-circle-detail" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+              <!-- Circle Header -->
+              <header class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span id="cd-members-badge" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">4 members</span>
+                    <span id="cd-status-badge" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-success-container text-light-on-success-container font-body text-label-sm">Participating</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0 flex-wrap">
+                    <button id="btn-invite-members" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+                      <span data-design-text-token="label-md">Invite members</span>
+                    </button>
+                    <button id="btn-privacy-settings" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">shield</span>
+                      <span data-design-text-token="label-md">Privacy controls</span>
+                    </button>
+                    <button id="btn-report-circle" type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-body text-label-md hover:bg-light-surface-container-low">
+                      Report
+                    </button>
+                    <button id="btn-leave-circle" type="button" class="px-gutter-md py-gutter-xs rounded text-light-error font-body text-label-md hover:bg-light-error-container/40">
+                      Leave circle
+                    </button>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 id="cd-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                    Morning Deep Work Group
+                  </h2>
+                  <p id="cd-purpose" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    A small circle of 4 people protecting 3 focused morning blocks each week before meetings start.
+                  </p>
+                </div>
+              </header>
+
+              <!-- Shared Time-Bound Challenge -->
+              <div class="p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">flag</span>
+                    <span id="cd-challenge-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">December Consistency Sprint</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Dec 1 – Dec 21</span>
+                </div>
+                <p id="cd-challenge-rules" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Rule: Complete 3 scheduled morning sessions per week. Your shared check-in: 6 of 9 sessions completed.
+                </p>
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="flex-1 h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                    <div class="h-full bg-light-primary rounded-full" style="width: 75%"></div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant tabular-nums">18 / 24 group check-ins</span>
+                </div>
+              </div>
+
+              <!-- Members (No global rankings, no public shaming) -->
+              <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Members</h3>
+                <div id="cd-members-list" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <!-- Populated by script -->
+                </div>
+              </div>
+
+              <!-- Share an Update + Group Activity Timeline -->
+              <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">
+                  Shared progress &amp; timeline
+                </h3>
+
+                <form id="share-update-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+                  <label for="share-update-input" class="sr-only">Share a progress update with this circle</label>
+                  <input id="share-update-input" type="text" placeholder="Share a voluntary update (e.g., Completed 20 min reading)" class="flex-1 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                  <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container shrink-0">
+                    Share update
+                  </button>
+                </form>
+
+                <ul id="cd-timeline" class="flex flex-col gap-gutter-sm">
+                  <!-- Populated by script -->
+                </ul>
+              </div>
+
+              <!-- Upcoming Shared Milestones -->
+              <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">
+                  Upcoming shared milestones
+                </h3>
+                <ul class="flex flex-col gap-gutter-xs">
+                  <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low font-body text-body-sm">
+                    <span class="text-light-on-surface">Mid-sprint check-in</span>
+                    <span class="text-light-on-surface-variant tabular-nums">Fri, Dec 11</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low font-body text-body-sm">
+                    <span class="text-light-on-surface">Sprint wrap-up &amp; reflection</span>
+                    <span class="text-light-on-surface-variant tabular-nums">Mon, Dec 21</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Privacy Controls Modal -->
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="fixed inset-0 bg-light-on-surface/40"></div>
+    <article class="relative z-10 w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h2 id="privacy-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Circle privacy controls</h2>
+        <button type="button" data-close-modal="privacy-modal" aria-label="Close privacy dialog" class="p-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-gutter-md">
+        <label class="flex items-start gap-gutter-md p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+          <input type="checkbox" checked class="mt-1 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Share completion status for linked routines</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Members see when you check in on shared commitments.</span>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-gutter-md p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+          <input type="checkbox" class="mt-1 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Show goal title alongside routine check-ins</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Off by default; only shares the routine name.</span>
+          </div>
+        </label>
+
+        <div class="p-gutter-md rounded bg-light-surface-container text-light-on-surface-variant font-body text-body-sm">
+          Private reflection notes, personal reasons for missed activities, and unrelated personal goals are never exposed to circle members.
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" data-close-modal="privacy-modal" class="px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">Save preferences</button>
+      </footer>
+    </article>
+  </div>
+
+  <!-- Create Circle Modal -->
+  <div id="create-circle-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="cc-modal-title">
+    <div class="fixed inset-0 bg-light-on-surface/40"></div>
+    <article class="relative z-10 w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h2 id="cc-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Create circle</h2>
+        <button type="button" data-close-modal="create-circle-modal" aria-label="Close create circle dialog" class="p-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="create-circle-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="cc-name" class="font-body text-label-md text-light-on-surface">Circle name</label>
+          <input id="cc-name" type="text" required placeholder="e.g., Quiet Evening Readers" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="cc-objective" class="font-body text-label-md text-light-on-surface">Shared objective</label>
+          <input id="cc-objective" type="text" required placeholder="e.g., 3 evening reading sessions per week" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+        <footer class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" data-close-modal="create-circle-modal" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">Cancel</button>
+          <button type="submit" class="px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">Create</button>
+        </footer>
+      </form>
+    </article>
+  </div>
+
+  <!-- Join with Invitation Modal -->
+  <div id="join-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
+    <div class="fixed inset-0 bg-light-on-surface/40"></div>
+    <article class="relative z-10 w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h2 id="join-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Join with invitation</h2>
+        <button type="button" data-close-modal="join-modal" aria-label="Close join dialog" class="p-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="join-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="join-code" class="font-body text-label-md text-light-on-surface">Invitation code</label>
+          <input id="join-code" type="text" required placeholder="e.g., GS-4829-DEEP" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+        <footer class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" data-close-modal="join-modal" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">Cancel</button>
+          <button type="submit" class="px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">Join circle</button>
+        </footer>
+      </form>
+    </article>
+  </div>
+
+  <!-- Invite Members Modal -->
+  <div id="invite-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title">
+    <div class="fixed inset-0 bg-light-on-surface/40"></div>
+    <article class="relative z-10 w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h2 id="invite-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Invite members</h2>
+        <button type="button" data-close-modal="invite-modal" aria-label="Close invite dialog" class="p-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="invite-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="inv-email" class="font-body text-label-md text-light-on-surface">Email address</label>
+          <input id="inv-email" type="email" required placeholder="teammate@example.com" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+        <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Invite code:</span>
+          <span class="font-mono text-mono-sm text-light-on-surface">GS-4829-DEEP</span>
+        </div>
+        <span id="invite-sent-msg" role="status" class="hidden font-body text-body-sm text-light-success">Invitation sent.</span>
+        <footer class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" data-close-modal="invite-modal" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">Close</button>
+          <button type="submit" class="px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">Send invite</button>
+        </footer>
+      </form>
+    </article>
+  </div>
+
+  <!-- Report Inappropriate Behaviour Modal -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="fixed inset-0 bg-light-on-surface/40"></div>
+    <article class="relative z-10 w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h2 id="report-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Report inappropriate behaviour</h2>
+        <button type="button" data-close-modal="report-modal" aria-label="Close report dialog" class="p-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="report-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="rep-reason" class="font-body text-label-md text-light-on-surface">Reason</label>
+          <select id="rep-reason" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <option>Spam or promotional links</option>
+            <option>Harassment or disrespectful behaviour</option>
+            <option>Unsafe or misleading challenge rules</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="rep-notes" class="font-body text-label-md text-light-on-surface">Details (sent to moderation team)</label>
+          <textarea id="rep-notes" rows="2" placeholder="Describe what happened..." class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+        </div>
+        <span id="report-sent-msg" role="status" class="hidden font-body text-body-sm text-light-success">Report submitted for moderation review.</span>
+        <footer class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" data-close-modal="report-modal" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">Close</button>
+          <button type="submit" class="px-gutter-xl py-gutter-sm rounded bg-light-error text-light-on-error font-body text-label-lg hover:opacity-90">Submit report</button>
+        </footer>
+      </form>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      let currentPartnerName = 'Marcus Chen';
+      const circles = [
+        {
+          id: 'c1',
+          name: 'Morning Deep Work Group',
+          memberCount: 4,
+          objective: '3 focused morning sessions per week',
+          recent: 'Elena checked in 2h ago',
+          status: 'Participating',
+          purpose: 'A small circle of 4 people protecting 3 focused morning blocks each week before meetings start.',
+          challengeTitle: 'December Consistency Sprint',
+          challengeRules: 'Rule: Complete 3 scheduled morning sessions per week. Your shared check-in: 6 of 9 sessions completed.',
+          members: [
+            { name: 'Alex Rivera (You)', note: 'Sharing 1 routine · Creator', isSelf: true },
+            { name: 'Elena Rostova', note: 'Sharing 2 routines', isSelf: false },
+            { name: 'Samira Patel', note: 'Sharing 1 routine', isSelf: false },
+            { name: 'David Kim', note: 'Taking a quiet week', isSelf: false }
+          ],
+          timeline: [
+            { author: 'Elena Rostova', time: '2h ago', text: 'Completed Morning deep work (45 min) — Finished chapter 4 draft.' },
+            { author: 'Samira Patel', time: 'Yesterday', text: 'Logged minimum fallback (15 min) while traveling.' },
+            { author: 'Alex Rivera', time: 'Mon 7:55 AM', text: 'Completed Morning reading session (20 min).' }
+          ]
+        },
+        {
+          id: 'c2',
+          name: '3x Weekly Strength',
+          memberCount: 3,
+          objective: '3 strength or mobility sessions per week',
+          recent: 'Marcus completed workout today',
+          status: 'Participating',
+          purpose: 'Supportive check-ins for staying consistent with 3 strength workouts a week.',
+          challengeTitle: 'Winter Strength Baseline',
+          challengeRules: 'Rule: Log 3 strength or mobility sessions weekly (minimum fallback counts).',
+          members: [
+            { name: 'Alex Rivera (You)', note: 'Sharing 1 routine · Creator', isSelf: true },
+            { name: 'Marcus Chen', note: 'Sharing 1 routine', isSelf: false },
+            { name: 'Priya Nair', note: 'Sharing 1 routine', isSelf: false }
+          ],
+          timeline: [
+            { author: 'Marcus Chen', time: 'Today 7:45 AM', text: 'Completed Strength & mobility workout (35 min).' },
+            { author: 'Priya Nair', time: 'Mon 6:15 PM', text: 'Completed Kettlebell session (30 min).' }
+          ]
+        }
+      ];
+
+      let selectedCircleId = 'c1';
+
+      function renderCircles() {
+        const list = document.getElementById('circles-list');
+        list.innerHTML = '';
+        circles.forEach(function (c) {
+          const active = c.id === selectedCircleId;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = active
+            ? 'w-full text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-xs'
+            : 'w-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm hover:border-light-primary/60 flex flex-col gap-gutter-xs';
+          card.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-sm w-full">' +
+            '<span class="font-headline text-title-md text-light-on-surface">' + c.name + '</span>' +
+            '<span class="px-gutter-sm py-gutter-xs rounded bg-light-success-container text-light-on-success-container font-body text-label-sm">' + c.status + '</span>' +
+            '</div>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">' + c.memberCount + ' members · ' + c.objective + '</span>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">' + c.recent + '</span>';
+          card.addEventListener('click', function () {
+            selectedCircleId = c.id;
+            renderCircles();
+            renderDetail();
+          });
+          list.appendChild(card);
+        });
+      }
+
+      function renderDetail() {
+        const c = circles.find(function (x) { return x.id === selectedCircleId; }) || circles[0];
+        if (!c) return;
+        document.getElementById('cd-members-badge').textContent = c.members.length + ' members';
+        document.getElementById('cd-status-badge').textContent = c.status;
+        document.getElementById('cd-title').textContent = c.name;
+        document.getElementById('cd-purpose').textContent = c.purpose;
+        document.getElementById('cd-challenge-title').textContent = c.challengeTitle;
+        document.getElementById('cd-challenge-rules').textContent = c.challengeRules;
+
+        const mList = document.getElementById('cd-members-list');
+        mList.innerHTML = '';
+        c.members.forEach(function (m, idx) {
+          const item = document.createElement('div');
+          item.className = 'p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs';
+          item.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-xs">' +
+            '<span class="font-body text-label-lg text-light-on-surface">' + m.name + '</span>' +
+            (m.name === currentPartnerName ? '<span class="px-gutter-xs py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">Partner</span>' : '') +
+            '</div>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">' + m.note + '</span>';
+
+          if (!m.isSelf) {
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-gutter-xs mt-gutter-xs flex-wrap';
+            if (m.name !== currentPartnerName) {
+              const pBtn = document.createElement('button');
+              pBtn.type = 'button';
+              pBtn.className = 'px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-body text-label-sm hover:bg-light-surface-container';
+              pBtn.textContent = 'Set as partner';
+              pBtn.addEventListener('click', function () {
+                currentPartnerName = m.name;
+                const fb = document.getElementById('partner-feedback');
+                document.getElementById('partner-feedback-text').textContent = m.name + ' set as accountability partner.';
+                fb.classList.remove('hidden');
+                fb.classList.add('flex');
+                renderDetail();
+              });
+              row.appendChild(pBtn);
+            }
+            const remBtn = document.createElement('button');
+            remBtn.type = 'button';
+            remBtn.className = 'px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-body text-label-sm hover:bg-light-surface-container';
+            remBtn.textContent = 'Remove';
+            remBtn.addEventListener('click', function () {
+              c.members.splice(idx, 1);
+              c.memberCount = c.members.length;
+              renderCircles();
+              renderDetail();
+            });
+            row.appendChild(remBtn);
+            item.appendChild(row);
+          }
+          mList.appendChild(item);
+        });
+
+        const tList = document.getElementById('cd-timeline');
+        tList.innerHTML = '';
+        c.timeline.forEach(function (t) {
+          const li = document.createElement('li');
+          li.className = 'p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs';
+          li.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-sm">' +
+            '<span class="font-body text-label-md text-light-on-surface">' + t.author + '</span>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">' + t.time + '</span>' +
+            '</div>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">' + t.text + '</span>';
+          tList.appendChild(li);
+        });
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      document.getElementById('btn-invite-members').addEventListener('click', function () {
+        document.getElementById('invite-sent-msg').classList.add('hidden');
+        openModal('invite-modal');
+      });
+      document.getElementById('btn-report-circle').addEventListener('click', function () {
+        document.getElementById('report-sent-msg').classList.add('hidden');
+        openModal('report-modal');
+      });
+      document.getElementById('btn-privacy-settings').addEventListener('click', function () { openModal('privacy-modal'); });
+      document.getElementById('btn-create-circle').addEventListener('click', function () { openModal('create-circle-modal'); });
+      document.getElementById('btn-join-invite').addEventListener('click', function () { openModal('join-modal'); });
+
+      document.getElementById('invite-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('invite-sent-msg').classList.remove('hidden');
+        document.getElementById('inv-email').value = '';
+      });
+      document.getElementById('report-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('report-sent-msg').classList.remove('hidden');
+        document.getElementById('rep-notes').value = '';
+      });
+
+      document.getElementById('btn-accept-invite').addEventListener('click', function () {
+        circles.push({
+          id: 'c3',
+          name: 'Cloud Study Cohort',
+          memberCount: 5,
+          objective: '3 study blocks per week',
+          recent: 'You joined just now',
+          status: 'Participating',
+          purpose: 'Peer accountability for completing cloud architecture certification modules.',
+          challengeTitle: 'Domain Mastery Sprint',
+          challengeRules: 'Rule: Complete 3 study blocks per week.',
+          members: [
+            { name: 'Alex Rivera (You)', note: 'Sharing 1 routine', isSelf: true },
+            { name: 'Elena Rostova', note: 'Sharing 1 routine', isSelf: false }
+          ],
+          timeline: [
+            { author: 'Alex Rivera', time: 'Just now', text: 'Joined Cloud Study Cohort.' }
+          ]
+        });
+        selectedCircleId = 'c3';
+        document.getElementById('pending-invite-banner').classList.add('hidden');
+        renderCircles();
+        renderDetail();
+      });
+
+      document.getElementById('btn-decline-invite').addEventListener('click', function () {
+        document.getElementById('pending-invite-banner').classList.add('hidden');
+      });
+
+      document.getElementById('share-update-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('share-update-input');
+        const txt = input.value.trim();
+        if (!txt) return;
+        const c = circles.find(function (x) { return x.id === selectedCircleId; });
+        if (c) {
+          c.timeline.unshift({ author: 'Alex Rivera', time: 'Just now', text: txt });
+          input.value = '';
+          renderDetail();
+        }
+      });
+
+      document.getElementById('create-circle-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('cc-name').value.trim();
+        const obj = document.getElementById('cc-objective').value.trim();
+        if (!name || !obj) return;
+        const id = 'c' + Date.now();
+        circles.unshift({
+          id: id,
+          name: name,
+          memberCount: 1,
+          objective: obj,
+          recent: 'Created just now',
+          status: 'Participating',
+          purpose: obj,
+          challengeTitle: 'Weekly Consistency',
+          challengeRules: 'Rule: ' + obj,
+          members: [{ name: 'Alex Rivera (You)', note: 'Circle creator', isSelf: true }],
+          timeline: [{ author: 'Alex Rivera', time: 'Just now', text: 'Created ' + name + '.' }]
+        });
+        selectedCircleId = id;
+        closeModal('create-circle-modal');
+        renderCircles();
+        renderDetail();
+      });
+
+      document.getElementById('join-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        closeModal('join-modal');
+      });
+
+      document.getElementById('btn-encourage').addEventListener('click', function () {
+        const fb = document.getElementById('partner-feedback');
+        document.getElementById('partner-feedback-text').textContent = 'Encouragement sent to ' + currentPartnerName + '.';
+        fb.classList.remove('hidden');
+        fb.classList.add('flex');
+      });
+      document.getElementById('btn-request-update').addEventListener('click', function () {
+        const fb = document.getElementById('partner-feedback');
+        document.getElementById('partner-feedback-text').textContent = 'Update request sent to ' + currentPartnerName + '.';
+        fb.classList.remove('hidden');
+        fb.classList.add('flex');
+      });
+
+      // Mobile drawer
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('btn-open-drawer').addEventListener('click', function () { drawer.classList.remove('hidden'); });
+      document.getElementById('btn-close-drawer').addEventListener('click', function () { drawer.classList.add('hidden'); });
+      document.getElementById('mobile-drawer-backdrop').addEventListener('click', function () { drawer.classList.add('hidden'); });
+
+      renderCircles();
+      renderDetail();
+    })();
+  </script>
+
+
+</body></html>

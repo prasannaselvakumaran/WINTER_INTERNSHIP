@@ -1,0 +1,675 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get started — GoalSync</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#166534',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#832700',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#86EFAC',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700&amp;family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Onboarding Header -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-3xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-sm">
+          <svg class="w-7 h-7 text-light-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"></rect>
+            <circle cx="16" cy="16" r="7" stroke="#FFFFFF" stroke-width="2.25"></circle>
+            <path d="M13 16.2L15.1 18.3L19.5 13.7" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">GoalSync</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span id="step-counter-label" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant tabular-nums shrink-0">
+            Step 1 of 3
+          </span>
+          <button id="btn-use-defaults" type="button" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="font-body text-label-md text-light-primary hover:underline rounded px-gutter-xs py-gutter-xs shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-md">Use defaults</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Step Guided Workflow -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl sm:py-gutter-2xl flex flex-col gap-gutter-xl">
+
+      <!-- 3-Step Progress Indicator -->
+      <nav aria-label="Onboarding progress" class="w-full">
+        <ol class="grid grid-cols-3 gap-gutter-sm">
+          <li>
+            <button type="button" data-step-nav="1" class="w-full flex flex-col gap-gutter-xs text-left focus-visible:outline-none">
+              <div class="h-1.5 w-full rounded-full bg-light-primary" data-step-bar="1"></div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary truncate" data-step-text="1">1. Create a goal</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-step-nav="2" class="w-full flex flex-col gap-gutter-xs text-left focus-visible:outline-none">
+              <div class="h-1.5 w-full rounded-full bg-light-surface-container-highest" data-step-bar="2"></div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant truncate" data-step-text="2">2. Create a routine</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-step-nav="3" class="w-full flex flex-col gap-gutter-xs text-left focus-visible:outline-none">
+              <div class="h-1.5 w-full rounded-full bg-light-surface-container-highest" data-step-bar="3"></div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant truncate" data-step-text="3">3. Review &amp; confirm</span>
+            </button>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Onboarding Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-xl p-gutter-xl sm:p-gutter-2xl shadow-sm">
+
+        <!-- STEP 1: Create a Goal -->
+        <section id="step-1" aria-labelledby="step1-heading" class="flex flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 id="step1-heading" data-design-text-token="headline-lg" class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface text-balance">
+              Create your first goal
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+              Name the outcome you want to achieve. Target dates are optional.
+            </p>
+          </header>
+
+          <!-- Category Pills -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Category</span>
+            <div class="flex flex-wrap gap-gutter-sm" role="radiogroup" aria-label="Goal category">
+              <button type="button" data-category="Learning" class="cat-pill px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Learning</button>
+              <button type="button" data-category="Career" class="cat-pill px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Career</button>
+              <button type="button" data-category="Fitness" class="cat-pill px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Fitness</button>
+              <button type="button" data-category="Personal Development" class="cat-pill px-gutter-md py-gutter-sm rounded-full border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-body text-label-md" aria-checked="true">Personal Development</button>
+              <button type="button" data-category="Other" class="cat-pill px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Other</button>
+            </div>
+          </div>
+
+          <!-- Goal Title -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="goal-title" class="font-body text-label-md text-light-on-surface">
+              <span data-design-text-token="label-md">Goal title</span>
+            </label>
+            <input id="goal-title" type="text" value="Build a consistent morning reading habit" placeholder="e.g., Read 12 books this year, Run a 5K" aria-describedby="goal-title-error" class="w-full px-gutter-md py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <span id="goal-title-error" role="alert" data-design-text-token="body-sm" class="hidden items-center gap-gutter-xs font-body text-body-sm text-light-error">
+              <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+              <span>Enter a title for your goal.</span>
+            </span>
+          </div>
+
+          <!-- Optional Description -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="goal-desc" class="font-body text-label-md text-light-on-surface">
+              <span data-design-text-token="label-md">Description (optional)</span>
+            </label>
+            <textarea id="goal-desc" rows="2" placeholder="Why this matters to you" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">Read non-fiction and technical books before starting daily work.</textarea>
+          </div>
+
+          <!-- Optional Target Date & Priority -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="goal-date" class="font-body text-label-md text-light-on-surface">Target date (optional)</label>
+                <button type="button" id="btn-clear-date" class="font-body text-label-sm text-light-primary hover:underline">No target date</button>
+              </div>
+              <input id="goal-date" type="date" class="w-full px-gutter-md py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-light-on-surface">Priority</span>
+              <div class="grid grid-cols-3 gap-gutter-xs" role="radiogroup" aria-label="Goal priority">
+                <button type="button" data-priority="High" class="prio-btn py-gutter-md px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-label-md text-light-on-surface">High</button>
+                <button type="button" data-priority="Medium" class="prio-btn py-gutter-md px-gutter-sm rounded border border-light-primary bg-light-secondary-container font-body text-label-md text-light-on-secondary-container" aria-checked="true">Medium</button>
+                <button type="button" data-priority="Low" class="prio-btn py-gutter-md px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-label-md text-light-on-surface">Low</button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end">
+            <button type="button" data-next="2" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span>Continue to routine</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+          </footer>
+        </section>
+
+        <!-- STEP 2: Create a Routine -->
+        <section id="step-2" aria-labelledby="step2-heading" class="hidden flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 id="step2-heading" data-design-text-token="headline-lg" class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface text-balance">
+              Create your first routine
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+              Set a realistic schedule and a minimum acceptable fallback for busy days.
+            </p>
+          </header>
+
+          <!-- Routine Name -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="routine-name" class="font-body text-label-md text-light-on-surface">Routine name</label>
+            <input id="routine-name" type="text" value="Morning reading session" aria-describedby="routine-name-error" class="w-full px-gutter-md py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <span id="routine-name-error" role="alert" class="hidden items-center gap-gutter-xs font-body text-body-sm text-light-error">
+              <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+              <span>Enter a routine name.</span>
+            </span>
+          </div>
+
+          <!-- Schedule Mode: Specific Days vs Flexible Weekly Target (Prevents contradictory frequency/days) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-body text-label-md text-light-on-surface">Schedule type</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button type="button" id="mode-fixed" class="sched-mode-btn text-left p-gutter-md rounded-lg border-2 border-light-primary bg-light-secondary-container/40 flex flex-col gap-gutter-xs" aria-pressed="true">
+                <span class="font-body text-label-lg text-light-on-surface">Specific weekdays</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Weekly frequency updates automatically from your selected days.</span>
+              </button>
+              <button type="button" id="mode-flex" class="sched-mode-btn text-left p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-xs" aria-pressed="false">
+                <span class="font-body text-label-lg text-light-on-surface">Flexible weekly target</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Commit to a number of sessions per week without fixed days.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Fixed Weekdays Selector -->
+          <div id="fixed-days-panel" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-label-md text-light-on-surface">Scheduled days</span>
+              <span id="auto-freq-label" class="font-body text-label-md text-light-primary tabular-nums">3 sessions / week</span>
+            </div>
+            <div class="grid grid-cols-7 gap-gutter-xs" role="group" aria-label="Scheduled weekdays">
+              <button type="button" data-day="Mon" class="day-pill py-gutter-sm rounded border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" aria-pressed="true">Mon</button>
+              <button type="button" data-day="Tue" class="day-pill py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm" aria-pressed="false">Tue</button>
+              <button type="button" data-day="Wed" class="day-pill py-gutter-sm rounded border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" aria-pressed="true">Wed</button>
+              <button type="button" data-day="Thu" class="day-pill py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm" aria-pressed="false">Thu</button>
+              <button type="button" data-day="Fri" class="day-pill py-gutter-sm rounded border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" aria-pressed="true">Fri</button>
+              <button type="button" data-day="Sat" class="day-pill py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm" aria-pressed="false">Sat</button>
+              <button type="button" data-day="Sun" class="day-pill py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm" aria-pressed="false">Sun</button>
+            </div>
+            <span id="days-error" role="alert" class="hidden items-center gap-gutter-xs font-body text-body-sm text-light-error">
+              <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+              <span>Select at least one day.</span>
+            </span>
+          </div>
+
+          <!-- Flexible Target Selector -->
+          <div id="flex-target-panel" class="hidden flex-col gap-gutter-xs">
+            <label for="flex-target-select" class="font-body text-label-md text-light-on-surface">Weekly session target</label>
+            <select id="flex-target-select" class="w-full px-gutter-md py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+              <option value="2">2 sessions per week (any days)</option>
+              <option value="3" selected>3 sessions per week (any days)</option>
+              <option value="4">4 sessions per week (any days)</option>
+              <option value="5">5 sessions per week (any days)</option>
+            </select>
+          </div>
+
+          <!-- Preferred Time, Expected Effort, Reminder Preference -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="routine-time" class="font-body text-label-md text-light-on-surface">Preferred time</label>
+              <select id="routine-time" class="w-full px-gutter-sm py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+                <option value="7:30 AM" selected>7:30 AM</option>
+                <option value="12:30 PM">12:30 PM</option>
+                <option value="6:30 PM">6:30 PM</option>
+                <option value="Flexible">Anytime</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="routine-duration" class="font-body text-label-md text-light-on-surface">Expected effort</label>
+              <select id="routine-duration" class="w-full px-gutter-sm py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+                <option value="15">15 min</option>
+                <option value="20" selected>20 min</option>
+                <option value="30">30 min</option>
+                <option value="45">45 min</option>
+                <option value="60">60 min</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="routine-reminder" class="font-body text-label-md text-light-on-surface">Reminder</label>
+              <select id="routine-reminder" class="w-full px-gutter-sm py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+                <option value="15 min before" selected>15 min before</option>
+                <option value="30 min before">30 min before</option>
+                <option value="Morning summary">Morning summary</option>
+                <option value="None">No reminders</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Minimum Acceptable Effort + Streak Rule Explanation -->
+          <div class="flex flex-col gap-gutter-xs p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <label for="routine-minimum" class="font-body text-label-md text-light-on-surface">Minimum acceptable effort</label>
+            <input id="routine-minimum" type="text" value="5 minutes or 2 pages" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <span class="font-body text-body-sm text-light-on-surface-variant">
+              <strong>Minimum-effort rule:</strong> Completing your minimum acceptable version on busy days counts as a qualifying activity and protects your streak.
+            </span>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <button type="button" data-prev="1" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+              <span>Back</span>
+            </button>
+            <button type="button" data-next="3" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">
+              <span>Review commitment</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+          </footer>
+        </section>
+
+        <!-- STEP 3: Review and Confirm Commitment -->
+        <section id="step-3" aria-labelledby="step3-heading" class="hidden flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 id="step3-heading" data-design-text-token="headline-lg" class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface text-balance">
+              Review and confirm your commitment
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+              Confirm your goal, weekly schedule, and minimum-effort fallback. Personal accountability is enabled by default.
+            </p>
+          </header>
+
+          <!-- Goal Summary -->
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="confirm-goal-title" class="font-headline text-title-md text-light-on-surface">Build a consistent morning reading habit</span>
+              <span id="confirm-goal-meta" class="font-body text-body-sm text-light-on-surface-variant">Personal Development · Medium priority · No target date</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button type="button" data-prev="1" class="font-body text-label-md text-light-primary hover:underline">Edit goal</button>
+              <span id="confirm-workload-pill" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-md tabular-nums">3 sessions · 60 min/wk</span>
+            </div>
+          </div>
+
+          <!-- Routine & Schedule Summary -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-label-md text-light-on-surface">Routine &amp; weekly schedule</span>
+              <button type="button" data-prev="2" class="font-body text-label-md text-light-primary hover:underline">Edit routine</button>
+            </div>
+            <div id="confirm-schedule-grid" class="grid grid-cols-1 sm:grid-cols-7 gap-gutter-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Minimum Effort & Default Accountability Notice -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">shield</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-light-on-surface">Minimum acceptable effort</span>
+                <span id="confirm-minimum" class="font-body text-body-sm text-light-on-surface-variant">5 minutes or 2 pages (qualifies for streak)</span>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">person</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-light-on-surface">Personal accountability (Default)</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Private check-ins. You can optionally add a partner or circle later.</span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <button type="button" data-prev="2" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+              <span>Back</span>
+            </button>
+            <button id="btn-finish-onboarding" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">
+              <span>Confirm &amp; go to Today</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+          </footer>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let currentStep = 1;
+      let selectedCategory = 'Personal Development';
+      let selectedPriority = 'Medium';
+      let scheduleMode = 'fixed';
+      const allDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+      function getSelectedDays() {
+        const days = [];
+        document.querySelectorAll('.day-pill[aria-pressed="true"]').forEach(function (b) {
+          days.push(b.getAttribute('data-day'));
+        });
+        return days;
+      }
+
+      function updateAutoFreq() {
+        const count = getSelectedDays().length;
+        document.getElementById('auto-freq-label').textContent = count + (count === 1 ? ' session / week' : ' sessions / week');
+      }
+
+      function renderConfirmation() {
+        const title = document.getElementById('goal-title').value.trim() || 'Your personal goal';
+        const dateVal = document.getElementById('goal-date').value || 'No target date';
+        const duration = Number(document.getElementById('routine-duration').value) || 20;
+        const time = document.getElementById('routine-time').value;
+        const rName = document.getElementById('routine-name').value.trim() || 'Daily routine';
+        const minVal = document.getElementById('routine-minimum').value.trim() || '5 min';
+
+        document.getElementById('confirm-goal-title').textContent = title;
+        document.getElementById('confirm-goal-meta').textContent = selectedCategory + ' · ' + selectedPriority + ' priority · ' + dateVal;
+        document.getElementById('confirm-minimum').textContent = minVal + ' (qualifies for streak)';
+
+        const grid = document.getElementById('confirm-schedule-grid');
+        grid.innerHTML = '';
+
+        if (scheduleMode === 'flex') {
+          const target = Number(document.getElementById('flex-target-select').value) || 3;
+          document.getElementById('confirm-workload-pill').textContent = target + ' flexible sessions · ' + (target * duration) + ' min/wk';
+          grid.className = 'p-gutter-md rounded-lg border border-light-primary bg-light-secondary-container/30 flex items-center justify-between gap-gutter-sm';
+          grid.innerHTML = '<span class="font-body text-label-lg text-light-on-surface">' + rName + '</span><span class="font-body text-body-sm text-light-on-surface-variant">' + target + 'x per week (any days) · ' + time + ' · ' + duration + ' min</span>';
+        } else {
+          const days = getSelectedDays();
+          document.getElementById('confirm-workload-pill').textContent = days.length + ' sessions · ' + (days.length * duration) + ' min/wk';
+          grid.className = 'grid grid-cols-1 sm:grid-cols-7 gap-gutter-xs';
+          allDays.forEach(function (d) {
+            const active = days.indexOf(d) !== -1;
+            const cell = document.createElement('div');
+            cell.className = active
+              ? 'p-gutter-sm rounded border border-light-primary bg-light-secondary-container/40 flex flex-col gap-gutter-xs'
+              : 'p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs';
+            cell.innerHTML =
+              '<span class="font-body text-label-sm ' + (active ? 'text-light-primary' : 'text-light-on-surface-variant') + '">' + d + '</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface">' + (active ? (time + ' · ' + duration + 'm') : 'Rest') + '</span>';
+            grid.appendChild(cell);
+          });
+        }
+      }
+
+      function goToStep(step) {
+        currentStep = step;
+        for (let i = 1; i <= 3; i++) {
+          const sec = document.getElementById('step-' + i);
+          const bar = document.querySelector('[data-step-bar="' + i + '"]');
+          const txt = document.querySelector('[data-step-text="' + i + '"]');
+          if (i === step) {
+            sec.classList.remove('hidden');
+            sec.classList.add('flex');
+            bar.classList.remove('bg-light-surface-container-highest');
+            bar.classList.add('bg-light-primary');
+            txt.classList.remove('text-light-on-surface-variant');
+            txt.classList.add('text-light-primary');
+          } else {
+            sec.classList.add('hidden');
+            sec.classList.remove('flex');
+            if (i < step) {
+              bar.classList.remove('bg-light-surface-container-highest');
+              bar.classList.add('bg-light-primary');
+              txt.classList.remove('text-light-on-surface-variant');
+              txt.classList.add('text-light-on-surface');
+            } else {
+              bar.classList.add('bg-light-surface-container-highest');
+              bar.classList.remove('bg-light-primary');
+              txt.classList.add('text-light-on-surface-variant');
+              txt.classList.remove('text-light-primary', 'text-light-on-surface');
+            }
+          }
+        }
+        document.getElementById('step-counter-label').textContent = 'Step ' + step + ' of 3';
+        if (step === 3) renderConfirmation();
+      }
+
+      document.querySelectorAll('.cat-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedCategory = btn.getAttribute('data-category');
+          document.querySelectorAll('.cat-pill').forEach(function (b) {
+            const active = b.getAttribute('data-category') === selectedCategory;
+            b.setAttribute('aria-checked', String(active));
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('bg-light-secondary-container', active);
+            b.classList.toggle('text-light-on-secondary-container', active);
+            b.classList.toggle('border-light-outline-variant', !active);
+            b.classList.toggle('bg-light-surface-container-lowest', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+        });
+      });
+
+      document.querySelectorAll('.prio-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedPriority = btn.getAttribute('data-priority');
+          document.querySelectorAll('.prio-btn').forEach(function (b) {
+            const active = b.getAttribute('data-priority') === selectedPriority;
+            b.setAttribute('aria-checked', String(active));
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('bg-light-secondary-container', active);
+            b.classList.toggle('text-light-on-secondary-container', active);
+            b.classList.toggle('border-light-outline-variant', !active);
+            b.classList.toggle('bg-light-surface-container-lowest', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+        });
+      });
+
+      document.getElementById('btn-clear-date').addEventListener('click', function () {
+        document.getElementById('goal-date').value = '';
+      });
+
+      document.getElementById('mode-fixed').addEventListener('click', function () {
+        scheduleMode = 'fixed';
+        document.getElementById('fixed-days-panel').classList.remove('hidden');
+        document.getElementById('flex-target-panel').classList.add('hidden');
+        this.classList.add('border-2', 'border-light-primary', 'bg-light-secondary-container/40');
+        document.getElementById('mode-flex').classList.remove('border-2', 'border-light-primary', 'bg-light-secondary-container/40');
+        document.getElementById('mode-flex').classList.add('border', 'border-light-outline-variant');
+      });
+
+      document.getElementById('mode-flex').addEventListener('click', function () {
+        scheduleMode = 'flex';
+        document.getElementById('fixed-days-panel').classList.add('hidden');
+        document.getElementById('flex-target-panel').classList.remove('hidden');
+        this.classList.add('border-2', 'border-light-primary', 'bg-light-secondary-container/40');
+        document.getElementById('mode-fixed').classList.remove('border-2', 'border-light-primary', 'bg-light-secondary-container/40');
+        document.getElementById('mode-fixed').classList.add('border', 'border-light-outline-variant');
+      });
+
+      document.querySelectorAll('.day-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const active = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!active));
+          btn.classList.toggle('border-light-primary', !active);
+          btn.classList.toggle('bg-light-secondary-container', !active);
+          btn.classList.toggle('text-light-on-secondary-container', !active);
+          btn.classList.toggle('border-light-outline-variant', active);
+          btn.classList.toggle('bg-light-surface-container-lowest', active);
+          btn.classList.toggle('text-light-on-surface', active);
+          document.getElementById('days-error').classList.add('hidden');
+          updateAutoFreq();
+        });
+      });
+
+      document.querySelectorAll('[data-next]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = Number(btn.getAttribute('data-next'));
+          if (currentStep === 1 && !document.getElementById('goal-title').value.trim()) {
+            document.getElementById('goal-title-error').classList.remove('hidden');
+            document.getElementById('goal-title-error').classList.add('flex');
+            return;
+          }
+          if (currentStep === 2) {
+            if (!document.getElementById('routine-name').value.trim()) {
+              document.getElementById('routine-name-error').classList.remove('hidden');
+              document.getElementById('routine-name-error').classList.add('flex');
+              return;
+            }
+            if (scheduleMode === 'fixed' && getSelectedDays().length === 0) {
+              document.getElementById('days-error').classList.remove('hidden');
+              document.getElementById('days-error').classList.add('flex');
+              return;
+            }
+          }
+          goToStep(target);
+        });
+      });
+
+      document.querySelectorAll('[data-prev]').forEach(function (btn) {
+        btn.addEventListener('click', function () { goToStep(Number(btn.getAttribute('data-prev'))); });
+      });
+
+      document.getElementById('btn-use-defaults').addEventListener('click', function () { goToStep(3); });
+
+      document.getElementById('btn-finish-onboarding').addEventListener('click', function () {
+        try {
+          sessionStorage.setItem('goalsync_onboarding', JSON.stringify({
+            goalTitle: document.getElementById('goal-title').value.trim(),
+            routineName: document.getElementById('routine-name').value.trim(),
+            justOnboarded: true
+          }));
+        } catch (e) {}
+        window.location.href = '../today/GoalSyncToday.html';
+      });
+    })();
+  </script>
+
+
+</body></html>

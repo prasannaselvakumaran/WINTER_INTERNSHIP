@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — GoalSync</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#166534',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#832700',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#86EFAC',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700&amp;family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-center items-center px-gutter-lg py-gutter-2xl sm:px-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <main class="w-full max-w-md flex flex-col gap-gutter-xl">
+
+      <!-- Brand Header -->
+      <header class="flex flex-col items-center text-center gap-gutter-sm">
+        <a href="../sign-in/GoalSyncSignIn.html" class="inline-flex items-center gap-gutter-sm rounded px-gutter-sm py-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <svg class="w-8 h-8 text-light-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"></rect>
+            <circle cx="16" cy="16" r="7" stroke="#FFFFFF" stroke-width="2.25"></circle>
+            <path d="M13 16.2L15.1 18.3L19.5 13.7" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">GoalSync</span>
+        </a>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+          Personal accountability for daily check-ins, clear milestones, and steady follow-through.
+        </p>
+      </header>
+
+      <!-- Registration Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-xl p-gutter-xl sm:p-gutter-2xl shadow-sm">
+        <!-- View 1: Create Account Form -->
+        <section id="view-register" aria-labelledby="register-heading" class="flex flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 id="register-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">
+              Create your account
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Only the essentials to get started.
+            </p>
+          </header>
+
+          <!-- Form-level Error Banner -->
+          <div id="reg-form-error" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="hidden items-start gap-gutter-md p-gutter-md rounded bg-light-error-container text-light-on-error-container border border-light-error/20">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">
+              Check the highlighted fields and try again.
+            </span>
+          </div>
+
+          <form id="register-form" novalidate class="flex flex-col gap-gutter-lg">
+            <!-- Name Input -->
+            <div data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <label for="reg-name" class="font-body text-label-md text-light-on-surface">
+                <span data-design-text-token="label-md">Full name</span>
+              </label>
+              <input id="reg-name" name="name" type="text" autocomplete="name" placeholder="Alex Rivera" required aria-describedby="reg-name-error" class="w-full px-gutter-md py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+              <span id="reg-name-error" role="alert" data-design-text-token="body-sm" class="hidden items-center gap-gutter-xs font-body text-body-sm text-light-error">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span class="error-message">Enter your full name.</span>
+              </span>
+            </div>
+
+            <!-- Email Input -->
+            <div data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-gutter-xs">
+              <label for="reg-email" class="font-body text-label-md text-light-on-surface">
+                <span data-design-text-token="label-md">Email</span>
+              </label>
+              <input id="reg-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="reg-email-error" class="w-full px-gutter-md py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+              <span id="reg-email-error" role="alert" data-design-text-token="body-sm" class="hidden items-center gap-gutter-xs font-body text-body-sm text-light-error">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span class="error-message">Enter a valid email address.</span>
+              </span>
+            </div>
+
+            <!-- Password Input -->
+            <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <label for="reg-password" class="font-body text-label-md text-light-on-surface">
+                <span data-design-text-token="label-md">Password</span>
+              </label>
+              <div class="relative flex items-center">
+                <input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required aria-describedby="reg-password-hint reg-password-error" class="w-full pl-gutter-md pr-section py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                <button type="button" data-toggle-password="reg-password" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Show password" aria-pressed="false" class="absolute right-1.5 inline-flex items-center justify-center p-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="reg-password-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Use at least 8 characters.
+              </span>
+              <span id="reg-password-error" role="alert" data-design-text-token="body-sm" class="hidden items-center gap-gutter-xs font-body text-body-sm text-light-error">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span class="error-message">Password must be at least 8 characters.</span>
+              </span>
+            </div>
+
+            <!-- Confirm Password Input -->
+            <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <label for="reg-confirm" class="font-body text-label-md text-light-on-surface">
+                <span data-design-text-token="label-md">Confirm password</span>
+              </label>
+              <div class="relative flex items-center">
+                <input id="reg-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" required aria-describedby="reg-confirm-error" class="w-full pl-gutter-md pr-section py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                <button type="button" data-toggle-password="reg-confirm" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Show confirm password" aria-pressed="false" class="absolute right-1.5 inline-flex items-center justify-center p-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="reg-confirm-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Must match the password above.
+              </span>
+              <span id="reg-confirm-error" role="alert" data-design-text-token="body-sm" class="hidden items-center gap-gutter-xs font-body text-body-sm text-light-error">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span class="error-message">Passwords do not match.</span>
+              </span>
+            </div>
+
+            <!-- Submit Button -->
+            <button id="reg-submit" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed">
+              <span id="reg-spinner" class="material-symbols-outlined text-body-lg animate-spin hidden" aria-hidden="true">progress_activity</span>
+              <span id="reg-submit-label" data-design-text-token="label-lg">Create account</span>
+            </button>
+          </form>
+
+          <!-- Sign In Link -->
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-center gap-gutter-xs flex-wrap">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Already have an account?
+            </span>
+            <a href="../sign-in/GoalSyncSignIn.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="font-body text-label-lg text-light-primary hover:underline rounded px-gutter-xs py-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Sign in</span>
+            </a>
+          </footer>
+        </section>
+
+        <!-- View 2: Successful Account Creation State -->
+        <section id="view-reg-success" aria-labelledby="reg-success-heading" class="hidden flex-col gap-gutter-xl">
+          <div role="status" data-component-id="alert-success" data-component-type="alert" data-component-variant="success" class="flex items-start gap-gutter-md p-gutter-md rounded bg-light-success-container text-light-on-success-container border border-light-success/20">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 id="reg-success-heading" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-success-container">
+                Account created
+              </h1>
+              <p id="reg-success-note" data-design-text-token="body-md" class="font-body text-body-md text-light-on-success-container">
+                Welcome to GoalSync. Your workspace is ready.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../onboarding/GoalSyncOnboarding.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Continue to onboarding</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../sign-in/GoalSyncSignIn.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Go to sign in</span>
+            </a>
+          </div>
+        </section>
+      </article>
+
+      <!-- Subtle Trust Footer -->
+      <footer class="text-center">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Your goal data stays private and encrypted in transit.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const letterAndNumber = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+
+      function setFieldError(inputEl, errorEl, message) {
+        if (message) {
+          inputEl.setAttribute('aria-invalid', 'true');
+          inputEl.classList.remove('border-light-outline-variant', 'focus:border-light-primary', 'focus:ring-light-primary/20');
+          inputEl.classList.add('border-light-error', 'focus:border-light-error', 'focus:ring-light-error/20');
+          errorEl.querySelector('.error-message').textContent = message;
+          errorEl.classList.remove('hidden');
+          errorEl.classList.add('flex');
+        } else {
+          inputEl.removeAttribute('aria-invalid');
+          inputEl.classList.remove('border-light-error', 'focus:border-light-error', 'focus:ring-light-error/20');
+          inputEl.classList.add('border-light-outline-variant', 'focus:border-light-primary', 'focus:ring-light-primary/20');
+          errorEl.classList.add('hidden');
+          errorEl.classList.remove('flex');
+        }
+      }
+
+      // Password visibility toggles
+      document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = document.getElementById(btn.getAttribute('data-toggle-password'));
+          if (!target) return;
+          const isHidden = target.type === 'password';
+          target.type = isHidden ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', String(isHidden));
+          const isConfirm = target.id === 'reg-confirm';
+          btn.setAttribute('aria-label', (isHidden ? 'Hide ' : 'Show ') + (isConfirm ? 'confirm password' : 'password'));
+          btn.querySelector('.material-symbols-outlined').textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      });
+
+      const form = document.getElementById('register-form');
+      const nameInput = document.getElementById('reg-name');
+      const nameErr = document.getElementById('reg-name-error');
+      const emailInput = document.getElementById('reg-email');
+      const emailErr = document.getElementById('reg-email-error');
+      const passInput = document.getElementById('reg-password');
+      const passErr = document.getElementById('reg-password-error');
+      const confirmInput = document.getElementById('reg-confirm');
+      const confirmErr = document.getElementById('reg-confirm-error');
+      const formErr = document.getElementById('reg-form-error');
+      const submitBtn = document.getElementById('reg-submit');
+      const spinner = document.getElementById('reg-spinner');
+      const submitLabel = document.getElementById('reg-submit-label');
+
+      nameInput.addEventListener('input', function () {
+        if (nameInput.getAttribute('aria-invalid') === 'true' && nameInput.value.trim().length > 0) {
+          setFieldError(nameInput, nameErr, '');
+        }
+      });
+      emailInput.addEventListener('input', function () {
+        if (emailInput.getAttribute('aria-invalid') === 'true' && emailPattern.test(emailInput.value.trim())) {
+          setFieldError(emailInput, emailErr, '');
+        }
+      });
+      passInput.addEventListener('input', function () {
+        if (passInput.getAttribute('aria-invalid') === 'true' && letterAndNumber.test(passInput.value)) {
+          setFieldError(passInput, passErr, '');
+        }
+        if (confirmInput.getAttribute('aria-invalid') === 'true' && confirmInput.value === passInput.value) {
+          setFieldError(confirmInput, confirmErr, '');
+        }
+      });
+      confirmInput.addEventListener('input', function () {
+        if (confirmInput.getAttribute('aria-invalid') === 'true' && confirmInput.value === passInput.value) {
+          setFieldError(confirmInput, confirmErr, '');
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nameVal = nameInput.value.trim();
+        const emailVal = emailInput.value.trim();
+        const passVal = passInput.value;
+        const confirmVal = confirmInput.value;
+        let firstInvalid = null;
+
+        if (!nameVal) {
+          setFieldError(nameInput, nameErr, 'Enter your full name.');
+          firstInvalid = firstInvalid || nameInput;
+        } else {
+          setFieldError(nameInput, nameErr, '');
+        }
+
+        if (!emailVal) {
+          setFieldError(emailInput, emailErr, 'Enter your email address.');
+          firstInvalid = firstInvalid || emailInput;
+        } else if (!emailPattern.test(emailVal)) {
+          setFieldError(emailInput, emailErr, 'Enter a valid email address (e.g. name@domain.com).');
+          firstInvalid = firstInvalid || emailInput;
+        } else {
+          setFieldError(emailInput, emailErr, '');
+        }
+
+        if (!passVal) {
+          setFieldError(passInput, passErr, 'Create a password.');
+          firstInvalid = firstInvalid || passInput;
+        } else if (!letterAndNumber.test(passVal)) {
+          setFieldError(passInput, passErr, 'Use at least 8 characters with at least one letter and one number.');
+          firstInvalid = firstInvalid || passInput;
+        } else {
+          setFieldError(passInput, passErr, '');
+        }
+
+        if (!confirmVal) {
+          setFieldError(confirmInput, confirmErr, 'Confirm your password.');
+          firstInvalid = firstInvalid || confirmInput;
+        } else if (confirmVal !== passVal) {
+          setFieldError(confirmInput, confirmErr, 'Passwords do not match.');
+          firstInvalid = firstInvalid || confirmInput;
+        } else {
+          setFieldError(confirmInput, confirmErr, '');
+        }
+
+        if (firstInvalid) {
+          formErr.classList.remove('hidden');
+          formErr.classList.add('flex');
+          firstInvalid.focus();
+          return;
+        }
+
+        formErr.classList.add('hidden');
+        formErr.classList.remove('flex');
+
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+        spinner.classList.remove('hidden');
+        submitLabel.textContent = 'Creating account…';
+
+        window.setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+          spinner.classList.add('hidden');
+          submitLabel.textContent = 'Create account';
+          document.getElementById('reg-success-note').textContent =
+            'Welcome, ' + nameVal + '. Redirecting you to set up your first goal…';
+          document.getElementById('view-register').classList.add('hidden');
+          document.getElementById('view-register').classList.remove('flex');
+          document.getElementById('view-reg-success').classList.remove('hidden');
+          document.getElementById('view-reg-success').classList.add('flex');
+          window.setTimeout(function () {
+            window.location.href = '../onboarding/GoalSyncOnboarding.html';
+          }, 900);
+        }, 850);
+      });
+    })();
+  </script>
+
+
+</body></html>

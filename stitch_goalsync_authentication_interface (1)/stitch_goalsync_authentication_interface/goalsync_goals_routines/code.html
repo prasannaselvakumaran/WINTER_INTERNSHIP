@@ -1,0 +1,1086 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goals &amp; Routines — GoalSync</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#166534',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#832700',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#86EFAC',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700&amp;family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Desktop Application Sidebar (Shell Parity with Today) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] border-r border-light-outline-variant bg-light-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant flex items-center gap-gutter-sm">
+        <svg class="w-7 h-7 text-light-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"></rect>
+          <circle cx="16" cy="16" r="7" stroke="#FFFFFF" stroke-width="2.25"></circle>
+          <path d="M13 16.2L15.1 18.3L19.5 13.7" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">GoalSync</span>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex-1 p-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../today/GoalSyncToday.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">today</span>
+          <span data-design-text-token="label-lg">Today</span>
+        </a>
+        <a href="#goals-routines" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">checklist</span>
+          <span data-design-text-token="label-lg">Goals &amp; Routines</span>
+        </a>
+        <a href="../progress/GoalSyncProgress.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">insights</span>
+          <span data-design-text-token="label-lg">Progress</span>
+        </a>
+        <a href="../accountability-circles/GoalSyncAccountabilityCircles.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">groups</span>
+          <span data-design-text-token="label-lg">Accountability Circles</span>
+        </a>
+        <a href="../profile/GoalSyncProfile.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg">Profile</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center font-body text-label-md shrink-0">
+          <span data-design-text-token="label-md">AR</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface truncate">Alex Rivera</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Personal mode</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-light-on-surface/30"></div>
+      <div class="relative w-72 max-w-full min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col z-50" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">GoalSync</span>
+          <button id="btn-close-drawer" type="button" aria-label="Close navigation" class="p-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Mobile menu" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../today/GoalSyncToday.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-lg">Today</span>
+          </a>
+          <a href="#goals-routines" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">checklist</span>
+            <span data-design-text-token="label-lg">Goals &amp; Routines</span>
+          </a>
+          <a href="../progress/GoalSyncProgress.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-lg">Progress</span>
+          </a>
+          <a href="../accountability-circles/GoalSyncAccountabilityCircles.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Accountability Circles</span>
+          </a>
+          <a href="../profile/GoalSyncProfile.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Profile</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Compact Top Navigation -->
+      <header class="sticky top-0 z-20 w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+        <div class="max-w-6xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-open-drawer" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center p-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+            </button>
+            <span class="lg:hidden font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">GoalSync</span>
+            <span class="hidden lg:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-sm">Private check-ins</span>
+            </span>
+          </div>
+
+          <a href="../today/GoalSyncToday.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-md">Go to Today</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Goals &amp; Routines
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+              Goals define the outcomes you are working toward. Routines are the recurring actions that move them forward.
+            </p>
+          </div>
+          <button id="btn-create-goal" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="self-start sm:self-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Create Goal</span>
+          </button>
+        </section>
+
+        <!-- Master-Detail Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Goal Overview List -->
+          <section aria-labelledby="goals-list-heading" class="xl:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+              <h2 id="goals-list-heading" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">
+                Your goals
+              </h2>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter goals by status">
+                <button type="button" data-filter="All" class="filter-pill px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">All</button>
+                <button type="button" data-filter="Active" class="filter-pill px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-sm">Active</button>
+                <button type="button" data-filter="Paused" class="filter-pill px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-sm">Paused</button>
+                <button type="button" data-filter="Archived" class="filter-pill px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-sm">Archived</button>
+              </div>
+            </div>
+
+            <div id="goals-container" class="flex flex-col gap-gutter-md">
+              <!-- Populated by script -->
+            </div>
+
+            <!-- Helpful Empty State (shown when filter or list has 0 goals) -->
+            <div id="goals-empty-state" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl text-center flex-col items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">flag</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">No goals in this view</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Create a focused outcome to start building a repeatable weekly routine.
+                </p>
+              </div>
+              <button type="button" id="btn-empty-create" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Create Goal</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Right Column: Selected Goal Details & Routine Management -->
+          <section id="goal-detail-panel" aria-labelledby="detail-goal-title" class="xl:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- Goal Summary & Description Card -->
+            <article data-component-id="card-detail" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+              <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span id="detail-goal-cat" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">
+                      Personal Development
+                    </span>
+                    <span id="detail-goal-status" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-success-container text-light-on-success-container font-body text-label-sm">
+                      Active
+                    </span>
+                    <span id="detail-goal-date" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                      No target date
+                    </span>
+                  </div>
+                  <h2 id="detail-goal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                    Build a consistent morning reading habit
+                  </h2>
+                  <p id="detail-goal-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Read non-fiction and technical books for 20 minutes before starting daily work.
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button id="btn-edit-selected-goal" type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">
+                    <span data-design-text-token="label-md">Edit goal</span>
+                  </button>
+                </div>
+              </header>
+
+              <!-- Associated Routines -->
+              <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">
+                    Associated routines
+                  </h3>
+                  <button id="btn-add-routine" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                    <span data-design-text-token="label-md">Add routine</span>
+                  </button>
+                </div>
+
+                <div id="detail-routines-list" class="flex flex-col gap-gutter-sm">
+                  <!-- Populated by script -->
+                </div>
+              </div>
+
+              <!-- Current Weekly Schedule for This Goal -->
+              <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">
+                    Weekly schedule
+                  </h3>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Editing a schedule preserves past check-in records.
+                  </span>
+                </div>
+
+                <div id="detail-schedule-grid" class="grid grid-cols-2 sm:grid-cols-7 gap-gutter-xs">
+                  <!-- Populated by script -->
+                </div>
+              </div>
+
+              <!-- Recent Activity & Progress History -->
+              <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">
+                  Recent activity &amp; history
+                </h3>
+                <ul id="detail-history-list" class="flex flex-col gap-gutter-xs">
+                  <!-- Populated by script -->
+                </ul>
+              </div>
+            </article>
+
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Goal Modal -->
+  <div id="goal-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
+    <div class="modal-backdrop fixed inset-0 bg-light-on-surface/40"></div>
+    <article class="relative z-10 w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h2 id="goal-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Create goal</h2>
+        <button type="button" data-close-modal="goal-modal" aria-label="Close goal dialog" class="p-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="goal-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="gm-title" class="font-body text-label-md text-light-on-surface"><span data-design-text-token="label-md">Goal title</span></label>
+          <input id="gm-title" type="text" required placeholder="e.g., Build a consistent morning reading habit" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="gm-category" class="font-body text-label-md text-light-on-surface"><span data-design-text-token="label-md">Category</span></label>
+            <select id="gm-category" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              <option value="Personal Development">Personal Development</option>
+              <option value="Learning">Learning</option>
+              <option value="Career">Career</option>
+              <option value="Fitness">Fitness</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="gm-date" class="font-body text-label-md text-light-on-surface"><span data-design-text-token="label-md">Target date (optional)</span></label>
+            <input id="gm-date" type="date" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="gm-desc" class="font-body text-label-md text-light-on-surface"><span data-design-text-token="label-md">Short description</span></label>
+          <textarea id="gm-desc" rows="2" placeholder="What outcome are you aiming for?" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+          <button type="button" data-close-modal="goal-modal" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">Cancel</button>
+          <button type="submit" class="px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">Save goal</button>
+        </footer>
+      </form>
+    </article>
+  </div>
+
+  <!-- Create / Edit Routine Modal with Commitment Review -->
+  <div id="routine-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="routine-modal-title">
+    <div class="modal-backdrop fixed inset-0 bg-light-on-surface/40"></div>
+    <article class="relative z-10 w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h2 id="routine-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Add routine</h2>
+        <button type="button" data-close-modal="routine-modal" aria-label="Close routine dialog" class="p-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="routine-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="rm-name" class="font-body text-label-md text-light-on-surface"><span data-design-text-token="label-md">Routine name</span></label>
+          <input id="rm-name" type="text" required placeholder="e.g., Morning reading session" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Schedule type</span>
+          <div class="grid grid-cols-2 gap-gutter-xs" role="group" aria-label="Schedule type">
+            <button type="button" id="rm-type-fixed" data-sched-type="fixed" class="rm-sched-type py-gutter-sm px-gutter-md rounded border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-body text-label-md">Specific weekdays</button>
+            <button type="button" id="rm-type-flex" data-sched-type="flexible" class="rm-sched-type py-gutter-sm px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Flexible weekly target</button>
+          </div>
+        </div>
+
+        <div id="rm-days-wrap" class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Selected days</span>
+            <span id="rm-auto-freq" data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary tabular-nums">3x / week (auto-calculated)</span>
+          </div>
+          <div id="rm-days-group" class="grid grid-cols-7 gap-gutter-xs">
+            <button type="button" data-rm-day="Mon" class="rm-day-btn py-gutter-xs rounded border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" aria-pressed="true">Mon</button>
+            <button type="button" data-rm-day="Tue" class="rm-day-btn py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm" aria-pressed="false">Tue</button>
+            <button type="button" data-rm-day="Wed" class="rm-day-btn py-gutter-xs rounded border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" aria-pressed="true">Wed</button>
+            <button type="button" data-rm-day="Thu" class="rm-day-btn py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm" aria-pressed="false">Thu</button>
+            <button type="button" data-rm-day="Fri" class="rm-day-btn py-gutter-xs rounded border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" aria-pressed="true">Fri</button>
+            <button type="button" data-rm-day="Sat" class="rm-day-btn py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm" aria-pressed="false">Sat</button>
+            <button type="button" data-rm-day="Sun" class="rm-day-btn py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm" aria-pressed="false">Sun</button>
+          </div>
+        </div>
+
+        <div id="rm-flex-wrap" class="hidden flex-col gap-gutter-xs">
+          <label for="rm-flex-count" class="font-body text-label-md text-light-on-surface"><span data-design-text-token="label-md">Weekly target (any days)</span></label>
+          <select id="rm-flex-count" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <option value="1">1x / week</option>
+            <option value="2">2x / week</option>
+            <option value="3" selected>3x / week</option>
+            <option value="4">4x / week</option>
+            <option value="5">5x / week</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="rm-time" class="font-body text-label-md text-light-on-surface"><span data-design-text-token="label-md">Preferred time</span></label>
+            <input id="rm-time" type="text" value="7:30 AM" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="rm-effort" class="font-body text-label-md text-light-on-surface"><span data-design-text-token="label-md">Expected effort</span></label>
+            <select id="rm-effort" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              <option value="15">15 min</option>
+              <option value="20" selected>20 min</option>
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60">60 min</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="rm-min" class="font-body text-label-md text-light-on-surface"><span data-design-text-token="label-md">Minimum acceptable effort</span></label>
+          <input id="rm-min" type="text" value="5 min / 2 pages" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+
+        <!-- Commitment Review Box -->
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Commitment review</span>
+          <span id="rm-workload-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            Weekly workload: 3 sessions · 60 min total. Previous activity records remain preserved.
+          </span>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+          <button type="button" data-close-modal="routine-modal" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">Cancel</button>
+          <button type="submit" class="px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">Confirm &amp; save</button>
+        </footer>
+      </form>
+    </article>
+  </div>
+
+  <!-- Explicit Archive Confirmation Modal -->
+  <div id="archive-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="archive-modal-title">
+    <div class="modal-backdrop fixed inset-0 bg-light-on-surface/40"></div>
+    <article class="relative z-10 w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-start gap-gutter-md">
+        <span class="material-symbols-outlined text-title-md text-light-error shrink-0 mt-0.5" aria-hidden="true">archive</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="archive-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Archive goal?</h2>
+          <p id="archive-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Archiving stops its routines from appearing on Today. Your past activity records remain preserved.
+          </p>
+        </div>
+      </header>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" data-close-modal="archive-modal" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">Cancel</button>
+        <button id="btn-confirm-archive" type="button" class="px-gutter-xl py-gutter-sm rounded bg-light-error text-light-on-error font-body text-label-lg hover:opacity-90">Archive</button>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      const goals = [
+        {
+          id: 'g1',
+          title: 'Build a consistent morning reading habit',
+          category: 'Personal Development',
+          status: 'Active',
+          targetDate: 'No target date',
+          progress: 78,
+          description: 'Read non-fiction and technical books for 20 minutes before starting daily work.',
+          routines: [
+            {
+              id: 'r1',
+              name: 'Morning reading session',
+              frequency: '5x / week',
+              days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+              time: '7:30 AM',
+              effort: 20,
+              minimum: '5 min / 2 pages',
+              status: 'Active'
+            },
+            {
+              id: 'r2',
+              name: 'Evening reflection notes',
+              frequency: '3x / week',
+              days: ['Mon', 'Wed', 'Fri'],
+              time: '8:30 PM',
+              effort: 10,
+              minimum: '2 bullet points',
+              status: 'Active'
+            }
+          ],
+          history: [
+            'Tue Dec 8 · Morning reading session · Completed (20 min)',
+            'Mon Dec 7 · Morning reading session · Completed (20 min)',
+            'Fri Dec 4 · Evening reflection notes · Partially completed (5 min)'
+          ]
+        },
+        {
+          id: 'g2',
+          title: 'Complete 3 strength workouts per week',
+          category: 'Fitness',
+          status: 'Active',
+          targetDate: '2027-03-01',
+          progress: 83,
+          description: 'Maintain consistent full-body strength and mobility sessions without overtraining.',
+          routines: [
+            {
+              id: 'r3',
+              name: 'Strength & mobility workout',
+              frequency: '3x / week',
+              days: ['Mon', 'Wed', 'Fri'],
+              time: '12:30 PM',
+              effort: 35,
+              minimum: '15 min mobility',
+              status: 'Active'
+            }
+          ],
+          history: [
+            'Mon Dec 7 · Strength & mobility workout · Completed (35 min)',
+            'Fri Dec 4 · Strength & mobility workout · Completed (35 min)'
+          ]
+        },
+        {
+          id: 'g3',
+          title: 'Finish cloud architecture certification',
+          category: 'Career',
+          status: 'Paused',
+          targetDate: '2027-04-15',
+          progress: 45,
+          description: 'Complete structured study modules and practice exams ahead of spring certification.',
+          routines: [
+            {
+              id: 'r4',
+              name: 'AWS architecture study block',
+              frequency: '3x / week',
+              days: ['Tue', 'Thu', 'Sat'],
+              time: '5:30 PM',
+              effort: 45,
+              minimum: '15 min flashcards',
+              status: 'Paused'
+            }
+          ],
+          history: [
+            'Thu Dec 3 · AWS architecture study block · Completed (45 min)'
+          ]
+        }
+      ];
+
+      let selectedGoalId = 'g1';
+      let currentFilter = 'All';
+      let editingGoalId = null;
+      let editingRoutineId = null;
+      let pendingArchiveGoalId = null;
+
+      function getStatusBadgeClass(status) {
+        if (status === 'Active') return 'bg-light-success-container text-light-on-success-container';
+        if (status === 'Paused') return 'bg-light-secondary-container text-light-on-secondary-container';
+        return 'bg-light-surface-container text-light-on-surface-variant';
+      }
+
+      function renderGoals() {
+        const container = document.getElementById('goals-container');
+        const emptyState = document.getElementById('goals-empty-state');
+        container.innerHTML = '';
+
+        const filtered = goals.filter(function (g) {
+          return currentFilter === 'All' || g.status === currentFilter;
+        });
+
+        if (filtered.length === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+
+        filtered.forEach(function (g) {
+          const isSelected = g.id === selectedGoalId;
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-goal-item');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'elevated');
+          card.className = isSelected
+            ? 'bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md'
+            : 'bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-gutter-sm flex-wrap';
+          top.innerHTML =
+            '<span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">' + g.category + '</span>' +
+            '<span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded font-body text-label-sm ' + getStatusBadgeClass(g.status) + '">' + g.status + '</span>';
+          card.appendChild(top);
+
+          const titleBtn = document.createElement('button');
+          titleBtn.type = 'button';
+          titleBtn.className = 'text-left flex flex-col gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded';
+          titleBtn.innerHTML =
+            '<h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">' + g.title + '</h3>' +
+            '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">' +
+            g.routines.length + (g.routines.length === 1 ? ' routine' : ' routines') + ' · ' + g.targetDate + '</span>';
+          titleBtn.addEventListener('click', function () {
+            selectedGoalId = g.id;
+            renderGoals();
+            renderDetail();
+          });
+          card.appendChild(titleBtn);
+
+          // Progress bar
+          const progWrap = document.createElement('div');
+          progWrap.className = 'flex items-center gap-gutter-sm';
+          progWrap.innerHTML =
+            '<div class="flex-1 h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: ' + g.progress + '%"></div></div>' +
+            '<span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant tabular-nums">' + g.progress + '%</span>';
+          card.appendChild(progWrap);
+
+          // Actions row
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant flex-wrap';
+
+          const viewBtn = document.createElement('button');
+          viewBtn.type = 'button';
+          viewBtn.className = 'px-gutter-sm py-gutter-xs rounded text-light-primary font-body text-label-md hover:bg-light-surface-container-low';
+          viewBtn.textContent = isSelected ? 'Viewing' : 'View';
+          viewBtn.addEventListener('click', function () {
+            selectedGoalId = g.id;
+            renderGoals();
+            renderDetail();
+          });
+          actions.appendChild(viewBtn);
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-body text-label-md hover:bg-light-surface-container-low';
+          editBtn.textContent = 'Edit';
+          editBtn.addEventListener('click', function () {
+            openGoalModal(g.id);
+          });
+          actions.appendChild(editBtn);
+
+          const pauseBtn = document.createElement('button');
+          pauseBtn.type = 'button';
+          pauseBtn.className = 'px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-body text-label-md hover:bg-light-surface-container-low';
+          pauseBtn.textContent = g.status === 'Paused' ? 'Resume' : 'Pause';
+          pauseBtn.addEventListener('click', function () {
+            g.status = g.status === 'Paused' ? 'Active' : 'Paused';
+            renderGoals();
+            renderDetail();
+          });
+          actions.appendChild(pauseBtn);
+
+          if (g.status !== 'Archived') {
+            const archBtn = document.createElement('button');
+            archBtn.type = 'button';
+            archBtn.className = 'px-gutter-sm py-gutter-xs rounded text-light-error font-body text-label-md hover:bg-light-error-container/40 ml-auto';
+            archBtn.textContent = 'Archive';
+            archBtn.addEventListener('click', function () {
+              pendingArchiveGoalId = g.id;
+              openModal('archive-modal');
+            });
+            actions.appendChild(archBtn);
+          }
+
+          card.appendChild(actions);
+          container.appendChild(card);
+        });
+      }
+
+      function renderDetail() {
+        const g = goals.find(function (item) { return item.id === selectedGoalId; }) || goals[0];
+        if (!g) return;
+
+        document.getElementById('detail-goal-cat').textContent = g.category;
+        const statusEl = document.getElementById('detail-goal-status');
+        statusEl.textContent = g.status;
+        statusEl.className = 'px-gutter-sm py-gutter-xs rounded font-body text-label-sm ' + getStatusBadgeClass(g.status);
+        document.getElementById('detail-goal-date').textContent = g.targetDate === 'No target date' ? 'No target date' : ('Target: ' + g.targetDate);
+        document.getElementById('detail-goal-title').textContent = g.title;
+        document.getElementById('detail-goal-desc').textContent = g.description;
+
+        // Routines list
+        const rList = document.getElementById('detail-routines-list');
+        rList.innerHTML = '';
+        if (g.routines.length === 0) {
+          rList.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant p-gutter-md rounded bg-light-surface-container-low">No routines attached yet. Add a recurring routine to start tracking.</p>';
+        } else {
+          g.routines.forEach(function (r) {
+            const row = document.createElement('div');
+            row.className = 'p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md';
+            row.innerHTML =
+              '<div class="flex flex-col gap-gutter-xs">' +
+              '<div class="flex items-center gap-gutter-sm flex-wrap">' +
+              '<span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">' + r.name + '</span>' +
+              '<span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded font-body text-label-sm ' + getStatusBadgeClass(r.status) + '">' + r.status + '</span>' +
+              '</div>' +
+              '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">' +
+              r.frequency + ' (' + r.days.join(', ') + ') · ' + r.time + ' · ' + r.effort + ' min</span>' +
+              '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Minimum fallback: ' + r.minimum + '</span>' +
+              '</div>';
+
+            const rActions = document.createElement('div');
+            rActions.className = 'flex items-center gap-gutter-xs shrink-0';
+
+            const editR = document.createElement('button');
+            editR.type = 'button';
+            editR.className = 'px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container';
+            editR.textContent = 'Edit';
+            editR.addEventListener('click', function () {
+              openRoutineModal(r.id);
+            });
+            rActions.appendChild(editR);
+
+            const toggleR = document.createElement('button');
+            toggleR.type = 'button';
+            toggleR.className = 'px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-body text-label-md hover:bg-light-surface-container';
+            toggleR.textContent = r.status === 'Paused' ? 'Resume' : (r.status === 'Archived' ? 'Restore' : 'Pause');
+            toggleR.addEventListener('click', function () {
+              r.status = (r.status === 'Paused' || r.status === 'Archived') ? 'Active' : 'Paused';
+              renderDetail();
+            });
+            rActions.appendChild(toggleR);
+
+            if (r.status !== 'Archived') {
+              const archR = document.createElement('button');
+              archR.type = 'button';
+              archR.className = 'px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-body text-label-md hover:bg-light-error-container/40';
+              archR.textContent = 'Archive';
+              archR.addEventListener('click', function () {
+                r.status = 'Archived';
+                renderDetail();
+              });
+              rActions.appendChild(archR);
+            }
+
+            row.appendChild(rActions);
+            rList.appendChild(row);
+          });
+        }
+
+        // Weekly schedule grid
+        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const grid = document.getElementById('detail-schedule-grid');
+        grid.innerHTML = '';
+        days.forEach(function (d) {
+          const activeForDay = g.routines.filter(function (r) {
+            return r.status === 'Active' && r.days.indexOf(d) !== -1;
+          });
+          const cell = document.createElement('div');
+          cell.className = activeForDay.length > 0
+            ? 'p-gutter-sm rounded border border-light-primary bg-light-secondary-container/40 flex flex-col gap-gutter-xs min-w-0'
+            : 'p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs min-w-0';
+          cell.innerHTML =
+            '<span data-design-text-token="label-sm" class="font-body text-label-sm ' + (activeForDay.length > 0 ? 'text-light-primary' : 'text-light-on-surface-variant') + '">' + d + '</span>' +
+            '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">' +
+            (activeForDay.length > 0 ? activeForDay.map(function (r) { return r.time; }).join(', ') : 'Rest') + '</span>';
+          grid.appendChild(cell);
+        });
+
+        // History list
+        const hList = document.getElementById('detail-history-list');
+        hList.innerHTML = '';
+        g.history.forEach(function (entry) {
+          const li = document.createElement('li');
+          li.className = 'flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface-variant py-gutter-xs';
+          li.innerHTML = '<span class="material-symbols-outlined text-body-md text-light-success shrink-0" aria-hidden="true">check_circle</span><span>' + entry + '</span>';
+          hList.appendChild(li);
+        });
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      function openGoalModal(goalId) {
+        editingGoalId = goalId || null;
+        const g = goalId ? goals.find(function (x) { return x.id === goalId; }) : null;
+        document.getElementById('goal-modal-title').textContent = g ? 'Edit goal' : 'Create goal';
+        document.getElementById('gm-title').value = g ? g.title : '';
+        document.getElementById('gm-category').value = g ? g.category : 'Personal Development';
+        document.getElementById('gm-date').value = g && g.targetDate !== 'No target date' ? g.targetDate : '';
+        document.getElementById('gm-desc').value = g ? g.description : '';
+        openModal('goal-modal');
+      }
+
+      let scheduleType = 'fixed';
+      function setScheduleType(type) {
+        scheduleType = type;
+        document.querySelectorAll('.rm-sched-type').forEach(function (btn) {
+          const active = btn.getAttribute('data-sched-type') === type;
+          btn.classList.toggle('border-light-primary', active);
+          btn.classList.toggle('bg-light-secondary-container', active);
+          btn.classList.toggle('text-light-on-secondary-container', active);
+          btn.classList.toggle('border-light-outline-variant', !active);
+          btn.classList.toggle('bg-light-surface-container-lowest', !active);
+          btn.classList.toggle('text-light-on-surface', !active);
+        });
+        document.getElementById('rm-days-wrap').classList.toggle('hidden', type !== 'fixed');
+        document.getElementById('rm-days-wrap').classList.toggle('flex', type === 'fixed');
+        document.getElementById('rm-flex-wrap').classList.toggle('hidden', type !== 'flexible');
+        document.getElementById('rm-flex-wrap').classList.toggle('flex', type === 'flexible');
+        updateRoutineSummary();
+      }
+
+      function updateRoutineSummary() {
+        const count = scheduleType === 'fixed'
+          ? document.querySelectorAll('.rm-day-btn[aria-pressed="true"]').length
+          : Number(document.getElementById('rm-flex-count').value) || 3;
+        const effort = Number(document.getElementById('rm-effort').value) || 20;
+        if (scheduleType === 'fixed') {
+          document.getElementById('rm-auto-freq').textContent = (count === 7 ? 'Daily' : (count + 'x / week')) + ' (auto-calculated)';
+        }
+        document.getElementById('rm-workload-summary').textContent =
+          'Weekly workload: ' + count + (count === 1 ? ' session' : ' sessions') + ' · ' + (count * effort) + ' min total. Previous activity records remain preserved.';
+      }
+
+      function openRoutineModal(routineId) {
+        editingRoutineId = routineId || null;
+        const g = goals.find(function (x) { return x.id === selectedGoalId; });
+        const r = (g && routineId) ? g.routines.find(function (x) { return x.id === routineId; }) : null;
+        document.getElementById('routine-modal-title').textContent = r ? 'Edit routine' : 'Add routine';
+        document.getElementById('rm-name').value = r ? r.name : '';
+        document.getElementById('rm-time').value = r ? r.time : '7:30 AM';
+        document.getElementById('rm-effort').value = r ? String(r.effort) : '20';
+        document.getElementById('rm-min').value = r ? r.minimum : '5 min fallback';
+        const targetDays = r ? r.days : ['Mon', 'Wed', 'Fri'];
+        document.querySelectorAll('.rm-day-btn').forEach(function (btn) {
+          const active = targetDays.indexOf(btn.getAttribute('data-rm-day')) !== -1;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.classList.toggle('border-light-primary', active);
+          btn.classList.toggle('bg-light-secondary-container', active);
+          btn.classList.toggle('text-light-on-secondary-container', active);
+          btn.classList.toggle('border-light-outline-variant', !active);
+          btn.classList.toggle('bg-light-surface-container-lowest', !active);
+          btn.classList.toggle('text-light-on-surface', !active);
+        });
+        setScheduleType(r && r.days && r.days.length === 0 ? 'flexible' : 'fixed');
+        openModal('routine-modal');
+      }
+
+      document.querySelectorAll('.filter-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-pill').forEach(function (b) {
+            const active = b.getAttribute('data-filter') === currentFilter;
+            b.classList.toggle('bg-light-secondary-container', active);
+            b.classList.toggle('text-light-on-secondary-container', active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          renderGoals();
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      document.querySelectorAll('.rm-sched-type').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setScheduleType(btn.getAttribute('data-sched-type'));
+        });
+      });
+
+      document.querySelectorAll('.rm-day-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const active = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!active));
+          btn.classList.toggle('border-light-primary', !active);
+          btn.classList.toggle('bg-light-secondary-container', !active);
+          btn.classList.toggle('text-light-on-secondary-container', !active);
+          btn.classList.toggle('border-light-outline-variant', active);
+          btn.classList.toggle('bg-light-surface-container-lowest', active);
+          btn.classList.toggle('text-light-on-surface', active);
+          updateRoutineSummary();
+        });
+      });
+      document.getElementById('rm-effort').addEventListener('change', updateRoutineSummary);
+      document.getElementById('rm-flex-count').addEventListener('change', updateRoutineSummary);
+
+      document.getElementById('btn-create-goal').addEventListener('click', function () { openGoalModal(null); });
+      document.getElementById('btn-empty-create').addEventListener('click', function () { openGoalModal(null); });
+      document.getElementById('btn-edit-selected-goal').addEventListener('click', function () { openGoalModal(selectedGoalId); });
+      document.getElementById('btn-add-routine').addEventListener('click', function () { openRoutineModal(null); });
+
+      document.getElementById('goal-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = document.getElementById('gm-title').value.trim();
+        if (!title) return;
+        const cat = document.getElementById('gm-category').value;
+        const dateVal = document.getElementById('gm-date').value || 'No target date';
+        const desc = document.getElementById('gm-desc').value.trim();
+
+        if (editingGoalId) {
+          const g = goals.find(function (x) { return x.id === editingGoalId; });
+          if (g) {
+            g.title = title;
+            g.category = cat;
+            g.targetDate = dateVal;
+            g.description = desc;
+          }
+        } else {
+          const newId = 'g' + (goals.length + 1);
+          goals.unshift({
+            id: newId,
+            title: title,
+            category: cat,
+            status: 'Active',
+            targetDate: dateVal,
+            progress: 0,
+            description: desc || 'Focused personal outcome.',
+            routines: [],
+            history: ['Goal created today']
+          });
+          selectedGoalId = newId;
+        }
+        closeModal('goal-modal');
+        renderGoals();
+        renderDetail();
+      });
+
+      document.getElementById('routine-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const g = goals.find(function (x) { return x.id === selectedGoalId; });
+        const name = document.getElementById('rm-name').value.trim();
+        if (!g || !name) return;
+
+        const days = [];
+        if (scheduleType === 'fixed') {
+          document.querySelectorAll('.rm-day-btn[aria-pressed="true"]').forEach(function (btn) {
+            days.push(btn.getAttribute('data-rm-day'));
+          });
+        }
+        const flexCount = Number(document.getElementById('rm-flex-count').value) || 3;
+        const freqLabel = scheduleType === 'fixed'
+          ? (days.length === 7 ? 'Daily' : ((days.length || 3) + 'x / week'))
+          : (flexCount + 'x / week (Flexible)');
+
+        const payload = {
+          id: editingRoutineId || ('r' + Date.now()),
+          name: name,
+          frequency: freqLabel,
+          days: scheduleType === 'fixed' ? (days.length ? days : ['Mon', 'Wed', 'Fri']) : [],
+          time: document.getElementById('rm-time').value.trim() || '7:30 AM',
+          effort: Number(document.getElementById('rm-effort').value) || 20,
+          minimum: document.getElementById('rm-min').value.trim() || '5 min fallback',
+          status: 'Active'
+        };
+
+        if (editingRoutineId) {
+          const idx = g.routines.findIndex(function (x) { return x.id === editingRoutineId; });
+          if (idx !== -1) g.routines[idx] = payload;
+        } else {
+          g.routines.push(payload);
+        }
+        closeModal('routine-modal');
+        renderGoals();
+        renderDetail();
+      });
+
+      document.getElementById('btn-confirm-archive').addEventListener('click', function () {
+        const g = goals.find(function (x) { return x.id === pendingArchiveGoalId; });
+        if (g) g.status = 'Archived';
+        closeModal('archive-modal');
+        renderGoals();
+        renderDetail();
+      });
+
+      // Mobile drawer
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('btn-open-drawer').addEventListener('click', function () { drawer.classList.remove('hidden'); });
+      document.getElementById('btn-close-drawer').addEventListener('click', function () { drawer.classList.add('hidden'); });
+      document.getElementById('mobile-drawer-backdrop').addEventListener('click', function () { drawer.classList.add('hidden'); });
+
+      renderGoals();
+      renderDetail();
+    })();
+  </script>
+
+
+</body></html>

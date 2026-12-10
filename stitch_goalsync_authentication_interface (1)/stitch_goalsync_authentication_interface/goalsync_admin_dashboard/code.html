@@ -1,0 +1,801 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console — GoalSync</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#166534',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#832700',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#86EFAC',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700&amp;family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Dedicated Admin Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] border-r border-light-outline-variant bg-light-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="w-7 h-7 text-light-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"></rect>
+            <circle cx="16" cy="16" r="7" stroke="#FFFFFF" stroke-width="2.25"></circle>
+            <path d="M13 16.2L15.1 18.3L19.5 13.7" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">GoalSync</span>
+        </div>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-inverse-surface text-light-inverse-on-surface font-body text-label-sm">Admin</span>
+      </div>
+
+      <nav aria-label="Admin navigation" class="flex-1 p-gutter-md flex flex-col gap-gutter-xs">
+        <button type="button" data-admin-nav="overview" aria-current="page" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </button>
+        <button type="button" data-admin-nav="users" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">manage_accounts</span>
+          <span>User Management</span>
+        </button>
+        <button type="button" data-admin-nav="circles" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">groups</span>
+          <span>Accountability Circles</span>
+        </button>
+        <button type="button" data-admin-nav="challenges" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">flag</span>
+          <span>Challenges</span>
+        </button>
+        <button type="button" data-admin-nav="moderation" class="admin-nav-btn w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg text-left">
+          <span class="flex items-center gap-gutter-md min-w-0">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">gavel</span>
+            <span class="truncate">Reports &amp; Moderation</span>
+          </span>
+          <span id="nav-report-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm tabular-nums">4</span>
+        </button>
+        <button type="button" data-admin-nav="activity" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">history</span>
+          <span>System Activity</span>
+        </button>
+        <button type="button" data-admin-nav="settings" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">admin_panel_settings</span>
+          <span>Admin Settings</span>
+        </button>
+      </nav>
+
+      <div class="p-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center font-body text-label-md shrink-0">
+          <span>JM</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-body text-label-md text-light-on-surface truncate">Jordan Mercer</span>
+          <span id="sidebar-role-label" class="font-body text-body-sm text-light-on-surface-variant truncate">Super Admin</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Admin mobile navigation">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-light-on-surface/30"></div>
+      <div class="relative w-72 max-w-full min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col z-50" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+          <span class="font-headline text-title-md text-light-on-surface">GoalSync Admin</span>
+          <button id="btn-close-drawer" type="button" aria-label="Close navigation" class="p-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Mobile admin menu" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <button type="button" data-admin-nav="overview" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg text-left">Overview</button>
+          <button type="button" data-admin-nav="users" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant font-body text-label-lg text-left">User Management</button>
+          <button type="button" data-admin-nav="circles" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant font-body text-label-lg text-left">Accountability Circles</button>
+          <button type="button" data-admin-nav="challenges" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant font-body text-label-lg text-left">Challenges</button>
+          <button type="button" data-admin-nav="moderation" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant font-body text-label-lg text-left">Reports &amp; Moderation</button>
+          <button type="button" data-admin-nav="activity" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant font-body text-label-lg text-left">System Activity</button>
+          <button type="button" data-admin-nav="settings" class="admin-nav-btn w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant font-body text-label-lg text-left">Admin Settings</button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Admin Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar with Read-Only Role Badge & Operational Scope -->
+      <header class="sticky top-0 z-20 w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md flex-wrap">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-open-drawer" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center p-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+            </button>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">shield</span>
+              <span>Scope: Account status, public circles &amp; reported content</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-md py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">
+              Role: Super Admin (Server-assigned)
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="admin-view flex flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Operations Overview</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Platform health, community safety queue, and recent administrative actions.</p>
+          </header>
+
+          <!-- 5 Operational Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md items-stretch">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-xs h-full">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">14,820</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Total registered users</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-xs h-full">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">9,412</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Active users (7d)</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-xs h-full">
+              <span class="font-headline text-headline-lg text-light-primary tabular-nums">418</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">New registrations (7d)</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-xs h-full">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">642</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Active circles</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-xs h-full">
+              <span id="ov-reports-count" class="font-headline text-headline-lg text-light-error tabular-nums">4</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Reported content requiring review</span>
+            </div>
+          </div>
+
+          <!-- Quick Operational Queues -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+            <article class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-title-md text-light-on-surface">Pending moderation queue</h2>
+                <button type="button" data-admin-nav="moderation" class="font-body text-label-md text-light-primary hover:underline">Open full queue</button>
+              </header>
+              <div id="ov-moderation-preview" class="flex flex-col gap-gutter-sm">
+                <!-- Populated by script -->
+              </div>
+            </article>
+
+            <article class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-title-md text-light-on-surface">Recent audit trail</h2>
+                <button type="button" data-admin-nav="activity" class="font-body text-label-md text-light-primary hover:underline">View all logs</button>
+              </header>
+              <ul id="ov-audit-preview" class="flex flex-col gap-gutter-sm">
+                <!-- Populated by script -->
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: USER MANAGEMENT -->
+        <section id="view-users" class="admin-view hidden flex-col gap-gutter-lg">
+          <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-headline text-headline-lg text-light-on-surface">User Management</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant">Search accounts, inspect high-level status, and suspend or restore access where authorized.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <input id="user-search" type="search" placeholder="Search name or email…" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              <select id="user-status-filter" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+                <option value="All">All statuses</option>
+                <option value="Active">Active</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </div>
+          </header>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-x-auto shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">User</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Status</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Account activity</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody" class="divide-y divide-light-outline-variant">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+            <span id="users-page-info" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Showing 1–5 of 14,820 users</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-body text-label-md">Previous</button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ACCOUNTABILITY CIRCLES -->
+        <section id="view-circles" class="admin-view hidden flex-col gap-gutter-lg">
+          <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-headline text-headline-lg text-light-on-surface">Circle Management</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant">Review reported circles, handle membership reports, and restrict abusive public spaces.</p>
+            </div>
+            <select id="circle-filter" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+              <option value="All">All circles</option>
+              <option value="Reported">Reported</option>
+              <option value="Active">Active</option>
+              <option value="Restricted">Restricted</option>
+            </select>
+          </header>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-x-auto shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Circle</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Members</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Report / Note</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Status</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="circles-tbody" class="divide-y divide-light-outline-variant">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 4: CHALLENGES -->
+        <section id="view-challenges" class="admin-view hidden flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Challenges</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Monitor time-bound circle challenges for policy compliance.</p>
+          </header>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-x-auto shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Challenge</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Circle</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Window</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-body text-label-lg text-light-on-surface">December Consistency Sprint</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface-variant">Morning Deep Work Group</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface-variant tabular-nums">Dec 1 – Dec 21</td>
+                  <td class="px-gutter-lg py-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded bg-light-success-container text-light-on-success-container font-body text-label-sm">Active</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-body text-label-lg text-light-on-surface">Winter Strength Baseline</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface-variant">3x Weekly Strength</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface-variant tabular-nums">Dec 1 – Dec 31</td>
+                  <td class="px-gutter-lg py-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded bg-light-success-container text-light-on-success-container font-body text-label-sm">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 5: REPORTS & MODERATION -->
+        <section id="view-moderation" class="admin-view hidden flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Reports &amp; Moderation</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Review flagged circle updates and membership reports. All decisions are logged to System Activity.</p>
+          </header>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-x-auto shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Reported content</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Reason</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Status</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant text-right">Decision</th>
+                </tr>
+              </thead>
+              <tbody id="moderation-tbody" class="divide-y divide-light-outline-variant">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 6: SYSTEM ACTIVITY (AUDIT TRAIL) -->
+        <section id="view-activity" class="admin-view hidden flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface">System Activity</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Audit history of administrative actions, timestamps, and responsible administrators.</p>
+          </header>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-x-auto shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Timestamp</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Administrator</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Action</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Target</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody" class="divide-y divide-light-outline-variant">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 7: ADMIN SETTINGS (ROLE PERMISSIONS) -->
+        <section id="view-settings" class="admin-view hidden flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Admin Settings &amp; Role Access</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Role permissions are enforced on the server and define what each administrative role can act on.</p>
+          </header>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-x-auto shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Capability</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Super Admin</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Moderator</th>
+                  <th class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface-variant">Support</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md text-light-on-surface">Suspend or restore user accounts</td>
+                  <td class="px-gutter-lg py-gutter-md text-light-success">Allowed</td>
+                  <td class="px-gutter-lg py-gutter-md text-light-on-surface-variant">Restricted</td>
+                  <td class="px-gutter-lg py-gutter-md text-light-on-surface-variant">Restricted</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md text-light-on-surface">Moderate reported circle content</td>
+                  <td class="px-gutter-lg py-gutter-md text-light-success">Allowed</td>
+                  <td class="px-gutter-lg py-gutter-md text-light-success">Allowed</td>
+                  <td class="px-gutter-lg py-gutter-md text-light-on-surface-variant">Read-only</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md text-light-on-surface">Private user notes &amp; personal reflections</td>
+                  <td class="px-gutter-lg py-gutter-md text-light-on-surface-variant">Not exposed</td>
+                  <td class="px-gutter-lg py-gutter-md text-light-on-surface-variant">Not exposed</td>
+                  <td class="px-gutter-lg py-gutter-md text-light-on-surface-variant">Not exposed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Sensitive Operation Confirmation Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="fixed inset-0 bg-light-on-surface/40"></div>
+    <article class="relative z-10 w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-start gap-gutter-md">
+        <span class="material-symbols-outlined text-title-md text-light-error shrink-0 mt-0.5" aria-hidden="true">security</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="confirm-title" class="font-headline text-headline-md text-light-on-surface">Confirm action</h2>
+          <p id="confirm-desc" class="font-body text-body-md text-light-on-surface-variant">This action will be recorded in the System Activity audit trail.</p>
+        </div>
+      </header>
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="confirm-reason" class="font-body text-label-md text-light-on-surface">Audit reason (required)</label>
+        <input id="confirm-reason" type="text" placeholder="e.g., Repeated spam in circle timeline" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button id="btn-cancel-confirm" type="button" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">Cancel</button>
+        <button id="btn-exec-confirm" type="button" class="px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">Confirm &amp; log</button>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      let currentRole = 'Super Admin';
+      const users = [
+        { id: 'u1', name: 'Alex Rivera', email: 'alex.rivera@goalsync.app', status: 'Active', activity: 'Checked in 2h ago · 2 circles' },
+        { id: 'u2', name: 'Elena Rostova', email: 'elena.r@goalsync.app', status: 'Active', activity: 'Checked in 2h ago · 1 circle' },
+        { id: 'u3', name: 'Marcus Chen', email: 'm.chen@goalsync.app', status: 'Active', activity: 'Checked in today · 1 partner' },
+        { id: 'u4', name: 'Tyler Vance', email: 't.vance@example.net', status: 'Suspended', activity: 'Suspended Dec 6 · Spam links' },
+        { id: 'u5', name: 'Samira Patel', email: 'samira.p@goalsync.app', status: 'Active', activity: 'Checked in yesterday' }
+      ];
+
+      const circles = [
+        { id: 'c1', name: 'Morning Deep Work Group', members: 4, note: 'No active reports', status: 'Active' },
+        { id: 'c2', name: 'Daily Hustle Promo', members: 18, note: '2 spam reports (affiliate links)', status: 'Reported' },
+        { id: 'c3', name: '3x Weekly Strength', members: 3, note: 'No active reports', status: 'Active' }
+      ];
+
+      const reports = [
+        { id: 'r1', target: 'Comment in "Daily Hustle Promo"', reason: 'Commercial spam / unsolicited links', status: 'Pending review' },
+        { id: 'r2', target: 'Circle invite "Crypto Habit 100x"', reason: 'Misleading / promotional group', status: 'Pending review' },
+        { id: 'r3', target: 'Member report in "Night Owls"', reason: 'Harassment in shared update', status: 'Pending review' },
+        { id: 'r4', target: 'Challenge rule in "Fast Track"', reason: 'Unsafe health target', status: 'Pending review' }
+      ];
+
+      const auditLogs = [
+        { time: '2026-12-08 11:42 PST', admin: 'Jordan Mercer (Super Admin)', action: 'Suspended account', target: 't.vance@example.net — Spam links' },
+        { time: '2026-12-08 09:15 PST', admin: 'Maya Lin (Moderator)', action: 'Removed circle post', target: 'Circle #412 — Promotional content' },
+        { time: '2026-12-07 17:04 PST', admin: 'Jordan Mercer (Super Admin)', action: 'Restored account', target: 'k.holt@goalsync.app — Verified appeal' }
+      ];
+
+      let pendingConfirmAction = null;
+
+      function switchView(viewName) {
+        document.querySelectorAll('.admin-view').forEach(function (v) {
+          v.classList.add('hidden');
+          v.classList.remove('flex');
+        });
+        const target = document.getElementById('view-' + viewName);
+        if (target) {
+          target.classList.remove('hidden');
+          target.classList.add('flex');
+        }
+        document.querySelectorAll('.admin-nav-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-admin-nav') === viewName;
+          btn.setAttribute('aria-current', active ? 'page' : 'false');
+          btn.classList.toggle('bg-light-secondary-container', active);
+          btn.classList.toggle('text-light-on-secondary-container', active);
+          btn.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        document.getElementById('mobile-drawer').classList.add('hidden');
+      }
+
+      function renderAll() {
+        // Overview moderation preview
+        const ovMod = document.getElementById('ov-moderation-preview');
+        ovMod.innerHTML = '';
+        const pendingReports = reports.filter(function (r) { return r.status === 'Pending review'; });
+        document.getElementById('ov-reports-count').textContent = String(pendingReports.length);
+        document.getElementById('nav-report-badge').textContent = String(pendingReports.length);
+
+        pendingReports.slice(0, 3).forEach(function (r) {
+          const row = document.createElement('div');
+          row.className = 'p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-sm flex-wrap';
+          row.innerHTML =
+            '<div class="flex flex-col gap-gutter-xs">' +
+            '<span class="font-body text-label-md text-light-on-surface">' + r.target + '</span>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">' + r.reason + '</span>' +
+            '</div>' +
+            '<button type="button" data-admin-nav="moderation" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm">Review</button>';
+          row.querySelector('button').addEventListener('click', function () { switchView('moderation'); });
+          ovMod.appendChild(row);
+        });
+
+        // Overview audit preview
+        const ovAudit = document.getElementById('ov-audit-preview');
+        ovAudit.innerHTML = '';
+        auditLogs.slice(0, 4).forEach(function (a) {
+          const li = document.createElement('li');
+          li.className = 'p-gutter-sm rounded bg-light-surface-container-low flex flex-col gap-gutter-xs';
+          li.innerHTML =
+            '<span class="font-body text-label-md text-light-on-surface">' + a.action + '</span>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">' + a.target + ' · ' + a.time + '</span>';
+          ovAudit.appendChild(li);
+        });
+
+        // Users table
+        const q = document.getElementById('user-search').value.toLowerCase();
+        const stFilter = document.getElementById('user-status-filter').value;
+        const uTbody = document.getElementById('users-tbody');
+        uTbody.innerHTML = '';
+        const canSuspend = currentRole === 'Super Admin';
+
+        users.filter(function (u) {
+          const matchQ = !q || u.name.toLowerCase().indexOf(q) !== -1 || u.email.toLowerCase().indexOf(q) !== -1;
+          const matchS = stFilter === 'All' || u.status === stFilter;
+          return matchQ && matchS;
+        }).forEach(function (u) {
+          const tr = document.createElement('tr');
+          const badgeCls = u.status === 'Active' ? 'bg-light-success-container text-light-on-success-container' : 'bg-light-error-container text-light-on-error-container';
+          tr.innerHTML =
+            '<td class="px-gutter-lg py-gutter-md"><div class="flex flex-col"><span class="font-body text-label-lg text-light-on-surface">' + u.name + '</span><span class="font-body text-body-sm text-light-on-surface-variant">' + u.email + '</span></div></td>' +
+            '<td class="px-gutter-lg py-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded font-body text-label-sm ' + badgeCls + '">' + u.status + '</span></td>' +
+            '<td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface-variant">' + u.activity + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md text-right"></td>';
+
+          const actionCell = tr.lastElementChild;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = !canSuspend;
+          btn.className = canSuspend
+            ? 'px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low'
+            : 'px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-body text-label-md opacity-50 cursor-not-allowed';
+          btn.textContent = u.status === 'Active' ? 'Suspend' : 'Restore';
+          btn.addEventListener('click', function () {
+            openConfirm(
+              (u.status === 'Active' ? 'Suspend ' : 'Restore ') + u.name + '?',
+              'Only authorized Super Admins can change account status. This action is logged.',
+              function (reason) {
+                const nextStatus = u.status === 'Active' ? 'Suspended' : 'Active';
+                u.status = nextStatus;
+                auditLogs.unshift({
+                  time: 'Just now',
+                  admin: 'Jordan Mercer (' + currentRole + ')',
+                  action: nextStatus === 'Suspended' ? 'Suspended account' : 'Restored account',
+                  target: u.email + ' — ' + reason
+                });
+                renderAll();
+              }
+            );
+          });
+          actionCell.appendChild(btn);
+          uTbody.appendChild(tr);
+        });
+
+        // Circles table
+        const cFilter = document.getElementById('circle-filter').value;
+        const cTbody = document.getElementById('circles-tbody');
+        cTbody.innerHTML = '';
+        circles.filter(function (c) { return cFilter === 'All' || c.status === cFilter; }).forEach(function (c) {
+          const tr = document.createElement('tr');
+          const bCls = c.status === 'Active' ? 'bg-light-success-container text-light-on-success-container' : 'bg-light-error-container text-light-on-error-container';
+          tr.innerHTML =
+            '<td class="px-gutter-lg py-gutter-md font-body text-label-lg text-light-on-surface">' + c.name + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">' + c.members + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface-variant">' + c.note + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded font-body text-label-sm ' + bCls + '">' + c.status + '</span></td>' +
+            '<td class="px-gutter-lg py-gutter-md text-right"><button type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm">Restrict</button></td>';
+          tr.querySelector('button').addEventListener('click', function () {
+            openConfirm('Restrict circle "' + c.name + '"?', 'Restricting hides public invites and flags the circle for safety review.', function (reason) {
+              c.status = 'Restricted';
+              auditLogs.unshift({ time: 'Just now', admin: 'Jordan Mercer (' + currentRole + ')', action: 'Restricted circle', target: c.name + ' — ' + reason });
+              renderAll();
+            });
+          });
+          cTbody.appendChild(tr);
+        });
+
+        // Moderation table
+        const mTbody = document.getElementById('moderation-tbody');
+        mTbody.innerHTML = '';
+        const canMod = currentRole === 'Super Admin' || currentRole === 'Moderator';
+        reports.forEach(function (r) {
+          const tr = document.createElement('tr');
+          const bCls = r.status === 'Pending review' ? 'bg-light-error-container text-light-on-error-container' : 'bg-light-surface-container text-light-on-surface-variant';
+          tr.innerHTML =
+            '<td class="px-gutter-lg py-gutter-md font-body text-label-lg text-light-on-surface">' + r.target + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface-variant">' + r.reason + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded font-body text-label-sm ' + bCls + '">' + r.status + '</span></td>' +
+            '<td class="px-gutter-lg py-gutter-md text-right"></td>';
+          const td = tr.lastElementChild;
+          if (r.status === 'Pending review' && canMod) {
+            const rem = document.createElement('button');
+            rem.type = 'button';
+            rem.className = 'px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-label-sm mr-gutter-xs';
+            rem.textContent = 'Remove content';
+            rem.addEventListener('click', function () {
+              openConfirm('Remove reported content?', 'Record moderation decision for: ' + r.target, function (reason) {
+                r.status = 'Removed';
+                auditLogs.unshift({ time: 'Just now', admin: 'Jordan Mercer (' + currentRole + ')', action: 'Removed reported content', target: r.target + ' — ' + reason });
+                renderAll();
+              });
+            });
+            const dis = document.createElement('button');
+            dis.type = 'button';
+            dis.className = 'px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm';
+            dis.textContent = 'Dismiss';
+            dis.addEventListener('click', function () {
+              r.status = 'Dismissed';
+              auditLogs.unshift({ time: 'Just now', admin: 'Jordan Mercer (' + currentRole + ')', action: 'Dismissed report', target: r.target });
+              renderAll();
+            });
+            td.appendChild(rem);
+            td.appendChild(dis);
+          } else {
+            td.innerHTML = '<span class="font-body text-body-sm text-light-on-surface-variant">' + (canMod ? 'Resolved' : 'Read-only') + '</span>';
+          }
+          mTbody.appendChild(tr);
+        });
+
+        // Audit table
+        const aTbody = document.getElementById('audit-tbody');
+        aTbody.innerHTML = '';
+        auditLogs.forEach(function (a) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + a.time + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md font-body text-label-md text-light-on-surface">' + a.admin + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface">' + a.action + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface-variant">' + a.target + '</td>';
+          aTbody.appendChild(tr);
+        });
+      }
+
+      function openConfirm(title, desc, callback) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-desc').textContent = desc;
+        document.getElementById('confirm-reason').value = '';
+        pendingConfirmAction = callback;
+        const m = document.getElementById('confirm-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      document.getElementById('btn-cancel-confirm').addEventListener('click', function () {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        document.getElementById('confirm-modal').classList.remove('flex');
+        pendingConfirmAction = null;
+      });
+      document.getElementById('btn-exec-confirm').addEventListener('click', function () {
+        const reason = document.getElementById('confirm-reason').value.trim() || 'Administrative review';
+        if (pendingConfirmAction) pendingConfirmAction(reason);
+        document.getElementById('confirm-modal').classList.add('hidden');
+        document.getElementById('confirm-modal').classList.remove('flex');
+        pendingConfirmAction = null;
+      });
+
+      document.querySelectorAll('.admin-nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchView(btn.getAttribute('data-admin-nav'));
+        });
+      });
+
+      document.getElementById('user-search').addEventListener('input', renderAll);
+      document.getElementById('user-status-filter').addEventListener('change', renderAll);
+      document.getElementById('circle-filter').addEventListener('change', renderAll);
+
+      // Mobile drawer
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('btn-open-drawer').addEventListener('click', function () { drawer.classList.remove('hidden'); });
+      document.getElementById('btn-close-drawer').addEventListener('click', function () { drawer.classList.add('hidden'); });
+      document.getElementById('mobile-drawer-backdrop').addEventListener('click', function () { drawer.classList.add('hidden'); });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
