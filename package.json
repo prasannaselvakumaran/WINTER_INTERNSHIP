@@ -4,6 +4,8 @@
   "private": true,
   "description": "GoalSync — Personal Accountability Platform",
   "scripts": {
+    "build": "npm ci --prefix backend && npm ci --prefix frontend && npm run build --prefix frontend",
+    "start": "npm start --prefix backend",
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "migrate": "npm --prefix backend run migrate",

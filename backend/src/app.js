@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -31,6 +33,14 @@ import { createCirclesRoutes } from './routes/circlesRoutes.js';
 import { createProfileRoutes } from './routes/profileRoutes.js';
 import { createAdminRoutes } from './routes/adminRoutes.js';
 import { createErrorHandler, notFoundHandler } from './middleware/errorHandler.js';
+
+const frontendDistPath = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..',
+  '..',
+  'frontend',
+  'dist'
+);
 
 export function createApp({ db, config, nowProvider = () => new Date() }) {
   const app = express();
@@ -92,6 +102,19 @@ export function createApp({ db, config, nowProvider = () => new Date() }) {
       authenticated: true
     });
   });
+
+  if (config.isProduction) {
+    app.use(express.static(frontendDistPath));
+    app.get('*', (req, res, next) => {
+      if (req.path === '/api' || req.path.startsWith('/api/')) {
+        return next();
+      }
+
+      return res.sendFile(path.join(frontendDistPath, 'index.html'), (err) => {
+        if (err) next(err);
+      });
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(createErrorHandler(config));
